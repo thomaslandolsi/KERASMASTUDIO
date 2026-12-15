@@ -19,6 +19,13 @@ La branche `gh-pages` contient le site compilé (`dist/`). À faire une seule fo
 
 Pour republier après une modification : `npm run build`, puis pousser le contenu de `dist/` sur `gh-pages`.
 
+## Langues
+
+- Anglais à la racine, grec dans `el/` : deux pages, un seul code. L'attribut `lang` de chaque `index.html` choisit la langue
+- Textes : `src/content.en.ts` et `src/content.el.ts`, clé pour clé (le build échoue s'il manque une clé en grec)
+- Restent en anglais : le slogan, le nom et les maquettes de concepts. Lettres grecques en Manrope (Montserrat et DM Sans n'en ont pas)
+- Les demandes envoyées depuis la page grecque portent `language: Greek (EL)` et `[EL]` dans le sujet
+
 ## Formulaire (Formspree)
 
 Les demandes partent vers Formspree, qui les transmet par email. L'identifiant du formulaire est lu dans `VITE_FORMSPREE_ID` au moment du build (fichier `.env`, jamais commité).
@@ -30,9 +37,9 @@ S'il manque, le formulaire indique clairement que les demandes en ligne ne sont 
 
 ## À compléter plus tard
 
-- Domaine : l'adresse du site est dans `index.html` (repère `SITE URL`), `public/sitemap.xml` et `public/robots.txt`
-- Instagram : `INSTAGRAM_URL` dans `src/content.ts` (aucun lien affiché tant qu'il est vide)
-- Présentation du fondateur : `FOUNDER` dans `src/content.ts` (rien d'affiché tant que c'est `null`)
+- Domaine : l'adresse du site est dans `index.html` et `el/index.html` (repère `SITE URL`), `public/sitemap.xml` et `public/robots.txt`
+- Instagram : `INSTAGRAM_URL` dans `src/content.en.ts` (aucun lien affiché tant qu'il est vide)
+- Présentation du fondateur : `FOUNDER` dans `src/content.en.ts`, à traduire aussi dans `src/content.el.ts` (rien d'affiché tant que c'est `null`)
 
 ## Images
 

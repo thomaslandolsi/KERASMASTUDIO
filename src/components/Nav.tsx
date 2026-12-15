@@ -1,7 +1,32 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import { CTA, NAV, INSTAGRAM_HANDLE, INSTAGRAM_URL, CONTACT_EMAIL } from '../content'
+import { CTA, NAV, INSTAGRAM_HANDLE, INSTAGRAM_URL, CONTACT_EMAIL, UI } from '../content'
+import { LANG, otherLangHref } from '../i18n'
 import { Logo, Slogan } from './Logo'
+
+/** Greek labels are longer: the full menu bar waits until 1280px there. Full class names so Tailwind sees them. */
+const WIDE = LANG === 'el' ? { show: 'xl:flex', hide: 'xl:hidden' } : { show: 'lg:flex', hide: 'lg:hidden' }
+
+/** EN | ΕΛ: the current language is plain text, the other one links to the same section. */
+function LangSwitch() {
+  const go = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    window.location.href = otherLangHref(window.location.hash)
+  }
+  const cur = LANG === 'el' ? 'ΕΛ' : 'EN'
+  const items = LANG === 'el' ? [UI.otherLang.short, cur] : [cur, UI.otherLang.short]
+  return (
+    <div className="flex items-center rounded-full border border-navy/15 p-1 text-[13px] font-bold tracking-[0.06em] text-navy" role="group" aria-label={UI.langAria}>
+      {items.map((l) =>
+        l === cur ? (
+          <span key={l} aria-current="true" className="inline-flex h-8 min-w-[38px] items-center justify-center rounded-full bg-navy px-2.5 text-cream">{l}</span>
+        ) : (
+          <a key={l} href={otherLangHref()} onClick={go} hrefLang={LANG === 'el' ? 'en' : 'el'} lang={LANG === 'el' ? 'en' : 'el'} className="focus-navy inline-flex h-8 min-w-[38px] items-center justify-center rounded-full px-2.5 transition-colors hover:bg-navy/8" aria-label={UI.otherLang.label}>{l}</a>
+        ),
+      )}
+    </div>
+  )
+}
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
@@ -69,30 +94,31 @@ export function Nav() {
         }}
         aria-hidden="true"
       />
-      <nav aria-label="Main" className="relative mx-auto flex h-[var(--nav-h)] max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-[max(24px,4.2vw)]">
-        <a href="#top" className="tap focus-navy rounded-md" aria-label="Kerasma Studio, back to top">
+      <nav aria-label={UI.navAria} className="relative mx-auto flex h-[var(--nav-h)] max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-[max(24px,4.2vw)]">
+        <a href="#top" className="tap focus-navy rounded-md" aria-label={UI.homeAria}>
           <Logo className="text-[27px] sm:text-[30px]" />
         </a>
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className={`hidden items-center gap-1 ${WIDE.show}`}>
           {NAV.map((n) => (
             <li key={n.href}>
-              <a href={n.href} className="focus-navy rounded-full px-3.5 py-2 text-[15px] font-medium text-navy transition-colors hover:bg-navy/5">
+              <a href={n.href} className="focus-navy whitespace-nowrap rounded-full px-3.5 py-2 text-[15px] font-medium text-navy transition-colors hover:bg-navy/5 lg:px-2.5 xl:px-3.5">
                 {n.label}
               </a>
             </li>
           ))}
         </ul>
         <div className="flex items-center gap-2">
+          <LangSwitch />
           <a href="#request" className="btn btn-primary btn-sm hidden sm:inline-flex">
             {CTA} <span className="arrow" aria-hidden="true">↗</span>
           </a>
           <button
             ref={menuBtn}
             type="button"
-            className="focus-navy inline-flex h-11 w-11 items-center justify-center rounded-full text-navy hover:bg-navy/5 lg:hidden"
+            className={`focus-navy inline-flex h-11 w-11 items-center justify-center rounded-full text-navy hover:bg-navy/5 ${WIDE.hide}`}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-label={open ? UI.closeMenu : UI.openMenu}
             onClick={() => setOpen((o) => !o)}
           >
             {open ? <X size={24} /> : <Menu size={24} />}
@@ -104,10 +130,10 @@ export function Nav() {
       <div
         id="mobile-menu"
         ref={panel}
-        className={`on-dark fixed inset-x-0 bottom-0 top-[var(--nav-h)] flex flex-col bg-navy px-6 pb-8 pt-6 text-cream transition-[opacity,transform] duration-500 lg:hidden ${open ? 'opacity-100' : 'pointer-events-none -translate-y-3 opacity-0'}`}
+        className={`on-dark fixed inset-x-0 bottom-0 top-[var(--nav-h)] flex flex-col bg-navy px-6 pb-8 pt-6 text-cream transition-[opacity,transform] duration-500 ${WIDE.hide} ${open ? 'opacity-100' : 'pointer-events-none -translate-y-3 opacity-0'}`}
         style={{ transitionTimingFunction: 'var(--ease-out-soft)' }}
         inert={!open}
-        aria-label="Menu"
+        aria-label={UI.menuAria}
       >
         <ul className="flex flex-col">
           {NAV.map((n, i) => (

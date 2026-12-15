@@ -12,10 +12,10 @@ export function Faq() {
       <div ref={ref} className="rv mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-[max(24px,4.2vw)]">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-[calc(var(--nav-h)+48px)]">
-            <p className="eyebrow rv-i text-ink-2">FAQ</p>
-            <h2 id="faq-title" className="rv-i mt-5 text-[clamp(34px,3.6vw,56px)] font-extrabold text-navy"><Mixed text={FAQ.title} light="Before we" /></h2>
+            <p className="eyebrow rv-i text-ink-2">{FAQ.kicker}</p>
+            <h2 id="faq-title" className="rv-i mt-5 text-[clamp(34px,3.6vw,56px)] font-extrabold text-navy"><Mixed text={FAQ.title} light={FAQ.titleLight} /></h2>
             <p className="rv-i mt-6 text-[17px] text-ink-2">
-              Another question? Write to{' '}
+              {FAQ.ask}{' '}
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-link font-semibold text-navy">{CONTACT_EMAIL}</a>
             </p>
           </div>

@@ -13,7 +13,7 @@ export function Different() {
           <p className="eyebrow rv-i text-navy lg:col-span-3">{DIFFERENT.kicker}</p>
           <div className="lg:col-span-9">
             <h2 id="about-title" className="rv-i text-[clamp(40px,5.4vw,84px)] font-extrabold text-navy">
-              <Mixed text={DIFFERENT.title} light="More than just" />
+              <Mixed text={DIFFERENT.title} light={DIFFERENT.titleLight} />
             </h2>
             <p className="rv-i mt-6 text-[clamp(19px,1.5vw,22px)] leading-relaxed text-navy" style={{ maxWidth: '50ch' }}>{DIFFERENT.lede}</p>
             <p className="rv-i mt-4 text-[17px] text-navy/85" style={{ maxWidth: '50ch' }}>{DIFFERENT.focus}</p>

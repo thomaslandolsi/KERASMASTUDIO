@@ -1,4 +1,5 @@
 import type { ConceptId } from '../../content'
+import { ROOT } from '../../i18n'
 
 /**
  * The three fictional concept websites. Each one has its own identity on purpose
@@ -7,7 +8,8 @@ import type { ConceptId } from '../../content'
  * any width: inside the hero's growing browser window, a portfolio card, or a phone.
  */
 
-export const asset = (p: string) => `${import.meta.env.BASE_URL}assets/${p}`
+/** Public assets live at the site root; the Greek page is one folder down. */
+export const asset = (p: string) => `${ROOT}assets/${p}`
 
 type MockProps = {
   name?: string

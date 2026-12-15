@@ -116,9 +116,9 @@ export function Features() {
     <section id="features" className="relative overflow-hidden py-24 sm:py-32 lg:py-40" aria-labelledby="features-title">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[max(24px,4.2vw)]">
         <div ref={head} className="rv mx-auto max-w-[900px] text-center">
-          <p className="eyebrow rv-i text-ink-2">Features</p>
+          <p className="eyebrow rv-i text-ink-2">{FEATURES.kicker}</p>
           <h2 id="features-title" className="rv-i mt-5 text-[clamp(36px,4.6vw,72px)] font-extrabold text-navy">
-            <Mixed text={FEATURES.title} light="Nothing they don't." block />
+            <Mixed text={FEATURES.title} light={FEATURES.titleLight} block />
           </h2>
           <p className="rv-i mx-auto mt-6 text-[18px] text-ink-2" style={{ maxWidth: '48ch' }}>{FEATURES.lede}</p>
         </div>
@@ -156,7 +156,7 @@ export function Features() {
 
         <div className="mx-auto mt-16 max-w-[900px] border-t border-navy/15 pt-7 text-center sm:mt-24">
           <p className="text-[15.5px] text-ink-2">
-            <span className="font-semibold text-navy">Also built in, when it fits: </span>
+            <span className="font-semibold text-navy">{FEATURES.alsoLabel} </span>
             {FEATURES.also.join(' · ')}
           </p>
           <p className="mt-3 text-[14px] text-ink-2/80">{FEATURES.footnote}</p>

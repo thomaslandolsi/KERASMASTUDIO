@@ -1,4 +1,5 @@
-import { OFFER } from '../content'
+import { HERO, OFFER } from '../content'
+import { Mixed } from './Mixed'
 import { useReveal } from '../hooks/useReveal'
 import { Button } from './Button'
 
@@ -14,13 +15,12 @@ export function Offer() {
             <div className="lg:sticky lg:top-[calc(var(--nav-h)+48px)]">
               <p className="eyebrow rv-i text-ink-2">{OFFER.kicker}</p>
               <h2 id="offer-title" className="rv-i mt-5 text-[clamp(38px,4.6vw,72px)] font-extrabold text-navy">
-                <span className="t-light">Your future <span className="whitespace-nowrap">website<span className="kdot" /></span></span>{' '}
-                <span className="block">Before you spend a <span className="whitespace-nowrap">cent<span className="kdot" /></span></span>
+                <Mixed text={OFFER.title} light={OFFER.titleLight} block dots />
               </h2>
               <p className="rv-i mt-6 text-[18px] text-ink-2" style={{ maxWidth: '38ch' }}>{OFFER.lede}</p>
               <div className="rv-i mt-9 flex flex-col items-start gap-4">
                 <Button />
-                <p className="text-[15.5px] font-medium text-ink-2">Free personalized mockup · No obligation</p>
+                <p className="text-[15.5px] font-medium text-ink-2">{HERO.reassurance}</p>
               </div>
             </div>
           </div>

@@ -3,6 +3,7 @@ import { useReveal } from '../hooks/useReveal'
 import { Button } from './Button'
 import { Slogan } from './Logo'
 import { Circle, HalfCircle } from './Shapes'
+import { Mixed } from './Mixed'
 import { asset } from './mock/Mocks'
 
 /**
@@ -19,7 +20,7 @@ export function Statement() {
             src={asset('storefront.jpg')}
             srcSet={`${asset('storefront-960.jpg')} 960w, ${asset('storefront.jpg')} 1920w`}
             sizes="(min-width: 1024px) 50vw, 100vw"
-            alt="A small café with its door open onto a stone lane, chairs and tables outside"
+            alt={STATEMENT.alt}
             loading="lazy"
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
@@ -32,9 +33,9 @@ export function Statement() {
         <div className="relative flex items-center px-6 py-20 sm:px-10 sm:py-24 lg:px-[max(48px,5vw)] lg:py-28">
           <Circle className="live-float pointer-events-none absolute -right-[7vw] -top-[10vw] w-[min(24vw,300px)]" />
           <div className="relative">
-            <p className="rv-i eyebrow text-powder">Kerasma Studio</p>
+            <p className="rv-i eyebrow text-powder">{STATEMENT.kicker}</p>
             <h2 id="statement-title" className="rv-i mt-6 text-[clamp(46px,6.4vw,108px)] font-extrabold leading-[0.95]">
-              Good places deserve to be <span className="whitespace-nowrap">found<span className="kdot" /></span>
+              <Mixed text={STATEMENT.title} dots />
             </h2>
             <p className="rv-i mt-8 text-[clamp(18px,1.4vw,21px)] leading-relaxed text-powder-2" style={{ maxWidth: '40ch' }}>
               {STATEMENT.body}

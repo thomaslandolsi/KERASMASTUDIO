@@ -1,3 +1,4 @@
+import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -7,5 +8,9 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
-  build: { assetsInlineLimit: 0 },
+  build: {
+    assetsInlineLimit: 0,
+    // Two pages, one bundle: English at the root, Greek in el/.
+    rollupOptions: { input: { main: resolve(import.meta.dirname, 'index.html'), el: resolve(import.meta.dirname, 'el/index.html') } },
+  },
 })

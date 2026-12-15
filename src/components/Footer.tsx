@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, FOOTER, INSTAGRAM_HANDLE, INSTAGRAM_URL, NAV } from '../content'
+import { CONTACT_EMAIL, CTA, FOOTER, INSTAGRAM_HANDLE, INSTAGRAM_URL, NAV } from '../content'
 import { Logo, Slogan } from './Logo'
 import { Circle } from './Shapes'
 
@@ -15,8 +15,8 @@ export function Footer() {
             </p>
             <p className="mt-5 text-[16px] text-powder-2" style={{ maxWidth: '40ch' }}>{FOOTER.description}</p>
           </div>
-          <nav aria-label="Footer" className="lg:col-span-3 lg:col-start-7">
-            <p className="eyebrow text-powder">Explore</p>
+          <nav aria-label={FOOTER.navAria} className="lg:col-span-3 lg:col-start-7">
+            <p className="eyebrow text-powder">{FOOTER.explore}</p>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-1 sm:block sm:space-y-2">
               {NAV.map((n) => (
                 <li key={n.href}>
@@ -24,21 +24,21 @@ export function Footer() {
                 </li>
               ))}
               <li className="col-span-2">
-                <a href="#request" className="text-link tap text-[16px] font-semibold text-butter">Get your free mockup ↗</a>
+                <a href="#request" className="text-link tap text-[16px] font-semibold text-butter">{CTA} ↗</a>
               </li>
             </ul>
           </nav>
           <div className="lg:col-span-3">
-            <p className="eyebrow text-powder">Contact</p>
+            <p className="eyebrow text-powder">{FOOTER.contact}</p>
             <ul className="mt-5 space-y-2 text-[16px]">
               <li><a href={`mailto:${CONTACT_EMAIL}`} className="text-link tap text-cream">{CONTACT_EMAIL}</a></li>
               {INSTAGRAM_URL && <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-link tap text-cream">Instagram {INSTAGRAM_HANDLE}</a></li>}
-              <li className="text-powder-2">Based in Nicosia, Cyprus</li>
+              <li className="text-powder-2">{FOOTER.based}</li>
             </ul>
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t sm:mt-16 border-cream/15 pt-6 text-[13.5px] text-powder-2 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} Kerasma Studio. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Kerasma Studio. {FOOTER.rights}</p>
           <p style={{ maxWidth: '70ch' }}>{FOOTER.disclaimer}</p>
         </div>
       </div>

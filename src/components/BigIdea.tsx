@@ -1,15 +1,12 @@
 import { useId, useState } from 'react'
 import { Check } from 'lucide-react'
 import { BIG_IDEA, type ConceptId } from '../content'
+import { Mixed } from './Mixed'
 import { useReveal } from '../hooks/useReveal'
 import { BrowserFrame, PhoneFrame } from './Frames'
 import { MOCKS } from './mock/Mocks'
 
-const TYPES: { label: string; id: ConceptId; form: string }[] = [
-  { label: 'Café', id: 'lino', form: 'Café' },
-  { label: 'Restaurant', id: 'alati', form: 'Restaurant' },
-  { label: 'Bar', id: 'nyxta', form: 'Bar' },
-]
+const TYPES = BIG_IDEA.tryTypes
 const DEFAULT_NAMES: Record<ConceptId, string> = { lino: 'lino', alati: 'Alati', nyxta: 'Nyxta' }
 
 /** Sends the visitor's answers to the request form, so they never type them twice. */
@@ -32,9 +29,9 @@ export function BigIdea() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[max(24px,4.2vw)]">
         <div ref={head} className="rv grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="eyebrow rv-i text-ink-2">The big idea</p>
+            <p className="eyebrow rv-i text-ink-2">{BIG_IDEA.kicker}</p>
             <h2 id="idea-title" className="rv-i mt-5 text-[clamp(40px,5.6vw,88px)] font-extrabold text-navy">
-              Don&apos;t imagine your <span className="whitespace-nowrap">website<span className="kdot" /></span> <span className="whitespace-nowrap">See it<span className="kdot" /></span>
+              <Mixed text={BIG_IDEA.title} dots />
             </h2>
           </div>
           <p className="rv-i text-[18px] leading-relaxed text-ink-2 lg:col-span-4 lg:col-start-9 lg:pb-3" style={{ maxWidth: '42ch' }}>
@@ -42,7 +39,7 @@ export function BigIdea() {
           </p>
         </div>
 
-        <ul ref={pts} className="rv mt-16 grid grid-cols-1 border-t border-navy/15 sm:mt-20 sm:grid-cols-2 lg:grid-cols-5" aria-label="What seeing it first gives you">
+        <ul ref={pts} className="rv mt-16 grid grid-cols-1 border-t border-navy/15 sm:mt-20 sm:grid-cols-2 lg:grid-cols-5" aria-label={BIG_IDEA.benefitsAria}>
           {BIG_IDEA.benefits.map((b, i) => (
             <li
               key={b.title}
@@ -133,7 +130,7 @@ export function BigIdea() {
                 </div>
               </div>
               <p className="sr-only">
-                Showing a {current.label.toLowerCase()} concept with the name {shown}.
+                {BIG_IDEA.tryShowing(current.label, shown)}
               </p>
             </div>
           </div>

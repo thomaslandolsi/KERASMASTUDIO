@@ -300,7 +300,7 @@ function ScrubHero() {
 
         {/* Band 1: the Kerasma promise */}
         <div ref={copy} className="absolute left-[max(24px,4.2vw)] top-0 flex h-full w-[min(39vw,600px)] flex-col justify-center pt-[76px]" style={{ willChange: 'transform, opacity' }}>
-          <div id="hero-title" className="sr-only">Kerasma Studio: web design for hospitality</div>
+          <div id="hero-title" className="sr-only">{HERO.srTitle}</div>
           <HeroCopy />
         </div>
 
@@ -309,7 +309,7 @@ function ScrubHero() {
           ref={frame}
           className="absolute"
           style={{ left: box.fx, top: box.fy, width: box.fw, height: box.fh, transformOrigin: '0 0', willChange: 'transform' }}
-          aria-label="Homepage concept for Lino Coffee House, a fictional café"
+          aria-label={HERO.mockAria}
           role="img"
         >
           <BrowserFrame url="concepts.kerasma.studio/lino" className="h-full w-full">
@@ -418,7 +418,7 @@ function StaticHero() {
         <HalfCircle className="absolute -bottom-px -left-10 w-[70vw] max-w-[420px]" color="var(--color-powder)" style={{ opacity: 0.5 }} />
       </div>
       <div className="relative mx-auto max-w-[760px] px-6 text-left sm:px-10">
-        <div id="hero-title-s" className="sr-only">Kerasma Studio: web design for hospitality</div>
+        <div id="hero-title-s" className="sr-only">{HERO.srTitle}</div>
         <HeroCopy />
       </div>
 
@@ -439,10 +439,10 @@ function StaticHero() {
             <LinoMobile />
           </PhoneFrame>
         </div>
-        <p className="sr-only">Homepage concept for Lino Coffee House, a fictional café, shown on a laptop and a phone.</p>
+        <p className="sr-only">{HERO.mockSr}</p>
       </div>
       <p className="relative mx-auto mt-16 max-w-[900px] px-6 text-[13px] font-semibold text-navy sm:mt-20 sm:px-10">
-        Concept for a fictional café · designed by Kerasma Studio
+        {HERO.mockCaption}
       </p>
     </section>
   )
