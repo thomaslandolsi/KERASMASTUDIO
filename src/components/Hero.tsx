@@ -27,8 +27,8 @@ const band = (p: number, a: number, b: number, first = false, last = false) => {
 function HeroCopy({ center = false }: { center?: boolean }) {
   return (
     <>
-      <p className="eyebrow hero-in flex items-center gap-3 text-ink-2" style={{ animationDelay: '.05s' }}>
-        <span className="inline-block h-[9px] w-[9px] rounded-full bg-butter" aria-hidden="true" />
+      <p className="eyebrow hero-in flex items-start gap-3 text-ink-2" style={{ animationDelay: '.05s' }}>
+        <span className="mt-[0.42em] inline-block h-[9px] w-[9px] shrink-0 rounded-full bg-butter" aria-hidden="true" />
         {HERO.eyebrow}
       </p>
       <h1 className="mt-5 font-display text-[clamp(52px,7.4vw,124px)] font-extrabold leading-[0.92] tracking-[-0.05em] text-navy">

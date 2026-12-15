@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thomaslandolsi.github.io/KERASMASTUDIO/sitemap.xml

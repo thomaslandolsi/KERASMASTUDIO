@@ -79,7 +79,7 @@ export function LinoMobile({ name = 'lino', eager }: MockProps) {
   return (
     <div className="relative h-full w-full overflow-hidden" style={{ background: '#F3EDE2', color: '#2E2119', fontFamily: '"DM Sans Variable", sans-serif' }}>
       <div className="relative" style={{ height: '62%' }}>
-        <Img src="lino-hero.jpg" alt="" eager={eager} style={{ objectPosition: '32% 50%' }} />
+        <Img src="lino-hero.jpg" alt="" eager={eager} sizes="(max-width: 640px) 45vw, 260px" style={{ objectPosition: '32% 50%' }} />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(30,20,14,.5), rgba(30,20,14,0) 30%, rgba(30,20,14,0) 55%, rgba(30,20,14,.65))' }} />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between" style={{ padding: '6cqw', color: '#F7F1E6' }}>
           <span style={{ fontFamily: '"Instrument Serif", serif', fontSize: '9cqw', lineHeight: 1 }}>{name.toLowerCase()}</span>
@@ -155,7 +155,7 @@ export function AlatiMobile({ name = 'Alati', eager }: MockProps) {
         <span style={{ fontSize: '3cqw', letterSpacing: '.2em', textTransform: 'uppercase' }}>Menu</span>
       </div>
       <div className="relative" style={{ height: '42%', margin: '0 6cqw' }}>
-        <Img src="alati-plate.jpg" alt="" eager={eager} style={{ objectPosition: '70% 50%' }} />
+        <Img src="alati-plate.jpg" alt="" eager={eager} sizes="(max-width: 640px) 45vw, 260px" style={{ objectPosition: '70% 50%' }} />
       </div>
       <div style={{ padding: '6cqw' }}>
         <div style={{ fontSize: '2.8cqw', letterSpacing: '.3em', textTransform: 'uppercase', color: '#5C6240' }}>Winter menu</div>
@@ -202,7 +202,7 @@ export function NyxtaDesktop({ name = 'Nyxta', eager }: MockProps) {
 export function NyxtaMobile({ name = 'Nyxta', eager }: MockProps) {
   return (
     <div className="relative h-full w-full overflow-hidden" style={{ background: '#0E1E22', color: '#EDE6E9', fontFamily: '"DM Sans Variable", sans-serif' }}>
-      <Img src="nyxta-room.jpg" alt="" eager={eager} style={{ objectPosition: '40% 50%' }} />
+      <Img src="nyxta-room.jpg" alt="" eager={eager} sizes="(max-width: 640px) 45vw, 260px" style={{ objectPosition: '40% 50%' }} />
       <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(10,18,22,.55) 0%, rgba(10,18,22,.1) 35%, rgba(10,18,22,.92) 75%)' }} />
       <div className="absolute inset-x-0 top-0 flex items-center justify-between" style={{ padding: '6cqw', fontSize: '3cqw', letterSpacing: '.2em', textTransform: 'uppercase' }}>
         <span>Drinks</span><span style={{ color: '#D9A1B7' }}>Book</span>

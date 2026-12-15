@@ -7,6 +7,7 @@ import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
 import { Nav } from './components/Nav'
+import { Offer } from './components/Offer'
 import { RequestForm } from './components/RequestForm'
 import { Statement } from './components/Statement'
 import { Work } from './components/Work'
@@ -22,8 +23,9 @@ export default function App() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <BigIdea />
-        <HowItWorks />
+        <Offer />
         <Work />
+        <HowItWorks />
         <Different />
         <Features />
         <Statement />

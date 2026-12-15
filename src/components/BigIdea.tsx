@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { Check } from 'lucide-react'
 import { BIG_IDEA, type ConceptId } from '../content'
 import { useReveal } from '../hooks/useReveal'
 import { BrowserFrame, PhoneFrame } from './Frames'
@@ -19,7 +20,7 @@ export function prefillRequest(detail: { business?: string; type?: string }) {
 
 export function BigIdea() {
   const head = useReveal<HTMLDivElement>()
-  const pts = useReveal<HTMLOListElement>()
+  const pts = useReveal<HTMLUListElement>()
   const tryRef = useReveal<HTMLDivElement>({ threshold: 0.12 })
   const [name, setName] = useState('')
   const [type, setType] = useState<ConceptId>('lino')
@@ -42,18 +43,22 @@ export function BigIdea() {
           </p>
         </div>
 
-        <ol ref={pts} className="rv mt-16 grid grid-cols-1 gap-10 border-t border-navy/15 pt-10 sm:mt-20 md:grid-cols-3 md:gap-8">
-          {BIG_IDEA.points.map((p) => (
-            <li key={p.n} className="rv-i">
-              <span className="font-display text-[15px] font-bold text-navy">
-                <span className="mr-2 inline-block h-2 w-2 rounded-full bg-butter align-middle" aria-hidden="true" />
-                {p.n}
+        <ul ref={pts} className="rv mt-16 grid grid-cols-1 border-t border-navy/15 sm:mt-20 sm:grid-cols-2 lg:grid-cols-5" aria-label="What seeing it first gives you">
+          {BIG_IDEA.benefits.map((b, i) => (
+            <li
+              key={b.title}
+              className={`rv-i flex gap-4 border-b border-navy/15 py-7 sm:block sm:py-9 sm:pr-8 lg:border-b-0 lg:pr-6 ${i > 0 ? 'lg:border-l lg:pl-6' : ''}`}
+            >
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-butter text-navy" aria-hidden="true">
+                <Check size={17} strokeWidth={2.6} />
               </span>
-              <h3 className="mt-4 text-[clamp(22px,1.9vw,28px)] font-bold text-navy">{p.title}</h3>
-              <p className="mt-3 text-ink-2" style={{ maxWidth: '36ch' }}>{p.text}</p>
+              <div>
+                <h3 className="text-[clamp(19px,1.45vw,22px)] font-bold leading-[1.2] text-navy sm:mt-5">{b.title}</h3>
+                <p className="mt-2 text-[15.5px] text-ink-2" style={{ maxWidth: '30ch' }}>{b.text}</p>
+              </div>
             </li>
           ))}
-        </ol>
+        </ul>
 
         {/* The one interactive moment: the visitor puts their own name into a mockup */}
         <div ref={tryRef} className="rv relative mt-20 overflow-hidden rounded-[28px] bg-navy text-cream sm:mt-28">

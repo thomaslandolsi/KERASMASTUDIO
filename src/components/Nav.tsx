@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import { CTA, NAV, INSTAGRAM_HANDLE, CONTACT_EMAIL } from '../content'
+import { CTA, NAV, INSTAGRAM_HANDLE, INSTAGRAM_URL, CONTACT_EMAIL } from '../content'
 import { Logo, Slogan } from './Logo'
 
 export function Nav() {
@@ -128,8 +128,8 @@ export function Nav() {
         </a>
         <div className="mt-auto pt-8 text-[15px] text-powder">
           <Slogan className="font-display text-[22px] font-extrabold text-cream" />
-          <p className="mt-3">{CONTACT_EMAIL}</p>
-          <p>{INSTAGRAM_HANDLE}</p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="mt-3 block hover:text-cream">{CONTACT_EMAIL}</a>
+          {INSTAGRAM_URL && <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="block hover:text-cream">{INSTAGRAM_HANDLE}</a>}
         </div>
       </div>
     </header>

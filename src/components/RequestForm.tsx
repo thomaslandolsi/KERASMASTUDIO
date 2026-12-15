@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { AlertCircle, ArrowUpRight, CheckCircle2, Loader2, Lock, Mail } from 'lucide-react'
+import { AlertCircle, ArrowUpRight, Check, CheckCircle2, Loader2, Lock, Mail } from 'lucide-react'
 import { CONTACT_EMAIL, FORM } from '../content'
 import { useReveal } from '../hooks/useReveal'
 
@@ -23,43 +23,39 @@ if (!ENDPOINT && import.meta.env.DEV) {
 }
 
 type Fields = {
-  name: string
   business: string
   type: string
   location: string
   email: string
-  website: string
-  social: string
+  link: string
   unique: string
 }
 type Errors = Partial<Record<keyof Fields, string>>
 type Status = 'idle' | 'sending' | 'success' | 'error' | 'not-connected'
 
-const EMPTY: Fields = { name: '', business: '', type: '', location: '', email: '', website: '', social: '', unique: '' }
+const EMPTY: Fields = { business: '', type: '', location: '', email: '', link: '', unique: '' }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 function validate(f: Fields): Errors {
   const e: Errors = {}
-  if (f.name.trim().length < 2) e.name = 'Please tell us your name.'
   if (f.business.trim().length < 2) e.business = 'Please add the name of your business.'
   if (!f.type) e.type = 'Please choose the type of business.'
   if (f.location.trim().length < 2) e.location = 'Please tell us where your business is.'
   if (!f.email.trim()) e.email = 'Please add your email address so we can reply.'
   else if (!EMAIL_RE.test(f.email.trim())) e.email = 'This email address looks incomplete. Please check it.'
-  if (f.website.trim() && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(f.website.trim())) e.website = 'This link looks incomplete. Please check it, or leave it empty.'
+  const link = f.link.trim()
+  if (link && !/^@[\w.]{2,}$/.test(link) && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(link)) e.link = 'Add a website address or an Instagram handle like @yourplace, or leave it empty.'
   return e
 }
 
 function mailtoHref(f: Fields) {
   const body = [
-    `Name: ${f.name}`,
     `Business: ${f.business}`,
     `Type: ${f.type}`,
     `Location: ${f.location}`,
     `Email: ${f.email}`,
-    f.website && `Website: ${f.website}`,
-    f.social && `Instagram / social: ${f.social}`,
-    f.unique && `What makes us unique: ${f.unique}`,
+    f.link && `Website or Instagram: ${f.link}`,
+    f.unique && `What makes our place special: ${f.unique}`,
   ]
     .filter(Boolean)
     .join('\n')
@@ -67,8 +63,8 @@ function mailtoHref(f: Fields) {
 }
 
 function Field({
-  id, label, optional, error, hint, children,
-}: { id: string; label: string; optional?: boolean; error?: string; hint?: string; children: React.ReactNode }) {
+  id, label, optional, error, hint, valid, children,
+}: { id: string; label: string; optional?: boolean; error?: string; hint?: string; valid?: boolean; children: React.ReactNode }) {
   return (
     <div>
       <label htmlFor={id} className="flex items-baseline justify-between gap-3 text-[15px] font-semibold text-navy">
@@ -76,7 +72,12 @@ function Field({
         {optional && <span className="text-[13px] font-normal text-ink-2">Optional</span>}
       </label>
       {hint && <p id={`${id}-hint`} className="mt-1 text-[13.5px] text-ink-2">{hint}</p>}
-      <div className="mt-2">{children}</div>
+      <div className="field-wrap relative mt-2">
+        {children}
+        <span className={`field-ok pointer-events-none absolute right-3.5 top-[17px] inline-flex h-5 w-5 items-center justify-center rounded-full bg-navy text-cream ${valid ? 'is-on' : ''}`} aria-hidden="true">
+          <Check size={13} strokeWidth={3} />
+        </span>
+      </div>
       {error && (
         <p id={`${id}-err`} className="mt-2 flex items-start gap-1.5 text-[14px] font-medium text-[#9e3523]">
           <AlertCircle size={16} className="mt-[3px] shrink-0" aria-hidden="true" /> {error}
@@ -91,8 +92,15 @@ export function RequestForm() {
   const uid = useId()
   const id = (k: string) => `${uid}-${k}`
   const [f, setF] = useState<Fields>(EMPTY)
-  const [errors, setErrors] = useState<Errors>({})
   const [tried, setTried] = useState(false)
+  // Inline validation: a field shows its message once the visitor has left it (or tried to send).
+  const [touched, setTouched] = useState<Partial<Record<keyof Fields, boolean>>>({})
+  const all = validate(f)
+  const errors: Errors = Object.fromEntries(
+    Object.entries(all).filter(([k]) => tried || touched[k as keyof Fields]),
+  )
+  const blur = (k: keyof Fields) => () => setTouched((t) => ({ ...t, [k]: true }))
+  const valid = (k: keyof Fields) => !!touched[k] && !all[k] && f[k].trim() !== ''
   const [status, setStatus] = useState<Status>('idle')
   const [serverMsg, setServerMsg] = useState('')
   const startedAt = useRef(Date.now())
@@ -115,9 +123,7 @@ export function RequestForm() {
   }, [status])
 
   const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const next = { ...f, [k]: e.target.value }
-    setF(next)
-    if (tried) setErrors(validate(next))
+    setF({ ...f, [k]: e.target.value })
   }
   const describedBy = (k: keyof Fields, hint = false) =>
     [hint ? `${id(k)}-hint` : '', errors[k] ? `${id(k)}-err` : ''].filter(Boolean).join(' ') || undefined
@@ -127,7 +133,6 @@ export function RequestForm() {
     if (status === 'sending') return
     setTried(true)
     const errs = validate(f)
-    setErrors(errs)
     const firstBad = (Object.keys(errs) as (keyof Fields)[])[0]
     if (firstBad) {
       const el = formRef.current?.querySelector<HTMLElement>(`[data-field="${firstBad}"]`)
@@ -149,20 +154,19 @@ export function RequestForm() {
     setServerMsg('')
     try {
       const data = new FormData()
-      data.append('name', f.name.trim())
       data.append('business', f.business.trim())
       data.append('business_type', f.type)
       data.append('location', f.location.trim())
       data.append('email', f.email.trim())
-      if (f.website.trim()) data.append('website', f.website.trim())
-      if (f.social.trim()) data.append('social', f.social.trim())
-      if (f.unique.trim()) data.append('what_makes_it_unique', f.unique.trim())
+      if (f.link.trim()) data.append('website_or_instagram', f.link.trim())
+      if (f.unique.trim()) data.append('what_makes_it_special', f.unique.trim())
       data.append('_subject', `Free mockup request: ${f.business.trim()}`)
       const res = await fetch(ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       if (res.ok) {
         setStatus('success')
         setF(EMPTY)
         setTried(false)
+        setTouched({})
       } else {
         const json = await res.json().catch(() => null)
         const msg = json?.errors?.map((x: { message: string }) => x.message).join(' ') ?? ''
@@ -186,7 +190,7 @@ export function RequestForm() {
             <h2 id="request-title" className="rv-i mt-5 text-[clamp(38px,4.6vw,72px)] font-extrabold text-navy">{FORM.title}</h2>
             <p className="rv-i mt-6 text-[18px] text-ink-2" style={{ maxWidth: '40ch' }}>{FORM.lede}</p>
             <ol className="rv-i mt-10 space-y-4 text-[16px] text-navy">
-              {['You tell us about your place.', 'We design your homepage mockup.', 'You decide. No obligation.'].map((t, i) => (
+              {FORM.steps.map((t, i) => (
                 <li key={t} className="flex items-center gap-4">
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy font-display text-[13px] font-bold text-cream">0{i + 1}</span>
                   {t}
@@ -224,14 +228,9 @@ export function RequestForm() {
                   </p>
                 )}
 
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                  <Field id={id('name')} label="Your name" error={errors.name}>
-                    <input id={id('name')} data-field="name" className="field-input" type="text" autoComplete="name" value={f.name} onChange={set('name')} aria-invalid={!!errors.name} aria-describedby={describedBy('name')} required />
-                  </Field>
-                  <Field id={id('business')} label="Business name" error={errors.business}>
-                    <input id={id('business')} data-field="business" className="field-input" type="text" autoComplete="organization" value={f.business} onChange={set('business')} aria-invalid={!!errors.business} aria-describedby={describedBy('business')} required />
-                  </Field>
-                </div>
+                <Field id={id('business')} label="Business name" error={errors.business} valid={valid('business')}>
+                  <input id={id('business')} data-field="business" className="field-input" type="text" autoComplete="organization" placeholder="e.g. Café Nefeli" value={f.business} onChange={set('business')} onBlur={blur('business')} aria-invalid={!!errors.business} aria-describedby={describedBy('business')} required />
+                </Field>
 
                 <fieldset className="mt-6" aria-describedby={errors.type ? `${id('type')}-err` : undefined}>
                   <legend className="text-[15px] font-semibold text-navy">Business type</legend>
@@ -243,7 +242,7 @@ export function RequestForm() {
                           name="business_type"
                           value={t}
                           checked={f.type === t}
-                          onChange={() => { const next = { ...f, type: t }; setF(next); if (tried) setErrors(validate(next)) }}
+                          onChange={() => { setF({ ...f, type: t }); setTouched((x) => ({ ...x, type: true })) }}
                           data-field={i === 0 ? 'type' : undefined}
                           aria-invalid={!!errors.type}
                           required
@@ -260,22 +259,22 @@ export function RequestForm() {
                 </fieldset>
 
                 <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
-                  <Field id={id('location')} label="Business location" error={errors.location}>
-                    <input id={id('location')} data-field="location" className="field-input" type="text" autoComplete="address-level2" placeholder="City or neighbourhood" value={f.location} onChange={set('location')} aria-invalid={!!errors.location} aria-describedby={describedBy('location')} required />
+                  <Field id={id('location')} label="Business location" error={errors.location} valid={valid('location')}>
+                    <input id={id('location')} data-field="location" className="field-input" type="text" autoComplete="address-level2" placeholder="City or neighbourhood" value={f.location} onChange={set('location')} onBlur={blur('location')} aria-invalid={!!errors.location} aria-describedby={describedBy('location')} required />
                   </Field>
-                  <Field id={id('email')} label="Email address" error={errors.email}>
-                    <input id={id('email')} data-field="email" className="field-input" type="email" inputMode="email" autoComplete="email" value={f.email} onChange={set('email')} aria-invalid={!!errors.email} aria-describedby={describedBy('email')} required />
-                  </Field>
-                  <Field id={id('website')} label="Current website" optional error={errors.website}>
-                    <input id={id('website')} data-field="website" className="field-input" type="url" inputMode="url" autoComplete="url" placeholder="yourplace.com" value={f.website} onChange={set('website')} aria-invalid={!!errors.website} aria-describedby={describedBy('website')} />
-                  </Field>
-                  <Field id={id('social')} label="Instagram or social media link" optional>
-                    <input id={id('social')} data-field="social" className="field-input" type="text" placeholder="@yourplace" value={f.social} onChange={set('social')} />
+                  <Field id={id('email')} label="Contact email" error={errors.email} valid={valid('email')}>
+                    <input id={id('email')} data-field="email" className="field-input" type="email" inputMode="email" autoComplete="email" placeholder="you@yourplace.com" value={f.email} onChange={set('email')} onBlur={blur('email')} aria-invalid={!!errors.email} aria-describedby={describedBy('email')} required />
                   </Field>
                 </div>
 
                 <div className="mt-6">
-                  <Field id={id('unique')} label="What makes your business unique?" optional hint="Your atmosphere, your regulars, your signature dish. Anything helps.">
+                  <Field id={id('link')} label="Website or Instagram" optional error={errors.link} valid={valid('link')}>
+                    <input id={id('link')} data-field="link" className="field-input" type="text" inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="yourplace.com or @yourplace" value={f.link} onChange={set('link')} onBlur={blur('link')} aria-invalid={!!errors.link} aria-describedby={describedBy('link')} />
+                  </Field>
+                </div>
+
+                <div className="mt-6">
+                  <Field id={id('unique')} label="What makes your place special?" optional hint="Your atmosphere, your regulars, your signature dish. Anything helps.">
                     <textarea id={id('unique')} data-field="unique" className="field-input" rows={4} value={f.unique} onChange={set('unique')} aria-describedby={describedBy('unique', true)} />
                   </Field>
                 </div>

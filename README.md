@@ -21,15 +21,18 @@ Pour republier après une modification : `npm run build`, puis pousser le conten
 
 ## Formulaire (Formspree)
 
-Tant que l'identifiant Formspree n'est pas renseigné, le formulaire indique clairement que les demandes en ligne ne sont pas encore branchées et propose un email pré-rempli. Il ne simule jamais un envoi.
+Les demandes partent vers Formspree, qui les transmet par email. L'identifiant du formulaire est lu dans `VITE_FORMSPREE_ID` au moment du build (fichier `.env`, jamais commité).
+
+S'il manque, le formulaire indique clairement que les demandes en ligne ne sont pas branchées et propose un email pré-rempli. Il ne simule jamais un envoi.
 
 - En local : copier `.env.example` en `.env` et remplir `VITE_FORMSPREE_ID`
 - Pour GitHub Pages : l'identifiant est intégré au build, donc remplir `.env` avant `npm run build`, puis republier `gh-pages`
 
-## Avant le lancement officiel
+## À compléter plus tard
 
-- `index.html` : remplacer les URLs `https://example.com` (commentaire `DEPLOY STEP`) par l'adresse finale
-- `src/content.ts` : remplacer le lien Instagram
+- Domaine : l'adresse du site est dans `index.html` (repère `SITE URL`), `public/sitemap.xml` et `public/robots.txt`
+- Instagram : `INSTAGRAM_URL` dans `src/content.ts` (aucun lien affiché tant qu'il est vide)
+- Présentation du fondateur : `FOUNDER` dans `src/content.ts` (rien d'affiché tant que c'est `null`)
 
 ## Images
 

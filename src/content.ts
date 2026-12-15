@@ -2,7 +2,8 @@
 // (EN today; EL and RU are natural next languages in Cyprus).
 
 export const CONTACT_EMAIL = 'kerasma.studio@gmail.com'
-export const INSTAGRAM_URL = 'https://instagram.com/' // placeholder until the account exists
+// Leave empty until the account exists: every Instagram link stays hidden while it is ''.
+export const INSTAGRAM_URL = ''
 export const INSTAGRAM_HANDLE = '@kerasma.studio'
 
 export const CTA = 'Get your free mockup'
@@ -17,9 +18,9 @@ export const NAV = [
 ]
 
 export const HERO = {
-  eyebrow: 'Web design for hospitality',
+  eyebrow: 'Websites for cafés, bars & restaurants',
   sub: 'Your future website, designed before you commit.',
-  body: "We create beautiful, personalized website mockups for cafés, bars and restaurants, so you can see exactly what your online presence could look like.",
+  body: 'We create beautiful, personalized website mockups for cafés, bars and restaurants, so you can see exactly what your online presence could look like before investing.',
   reassurance: 'Free personalized mockup · No obligation',
   band2: {
     kicker: 'Concept · fictional café',
@@ -33,11 +34,13 @@ export const HERO = {
 
 export const BIG_IDEA = {
   title: "Don't imagine your website. See it.",
-  lede: "Choosing a website for your business shouldn't be a guessing game. That's why we create a personalized mockup before you commit.",
-  points: [
-    { n: '01', title: 'Your business, your identity.', text: 'We take the time to understand your place, your atmosphere and your customers.' },
-    { n: '02', title: 'A website designed around you.', text: 'We create a visual direction tailored to your business, not a generic template.' },
-    { n: '03', title: 'See the possibilities.', text: 'Explore your future online presence before deciding to move forward.' },
+  lede: "Choosing a website shouldn't be a guessing game. We design your homepage first, so you can see it before you decide anything.",
+  benefits: [
+    { title: 'Designed for your actual business.', text: 'Built around your place, not a template with your logo dropped in.' },
+    { title: 'Inspired by your atmosphere.', text: 'Colors, type and mood taken from your place and its identity.' },
+    { title: 'Shown on desktop and mobile.', text: "On a laptop, and on the phone in your customer's hand." },
+    { title: 'No payment for the mockup.', text: 'The first concept costs you nothing.' },
+    { title: 'No obligation to continue.', text: 'Like it? We talk. Not for you? You simply say no.' },
   ],
   tryKicker: 'Try it',
   tryTitle: 'Type your name. Watch it appear.',
@@ -46,6 +49,19 @@ export const BIG_IDEA = {
   tryPlaceholder: 'e.g. Café Nefeli',
   tryTypeLabel: 'Type of place',
   tryCta: 'Get the real one, free',
+}
+
+export const OFFER = {
+  kicker: 'The free mockup',
+  title: 'Your future website. Before you spend a cent.',
+  lede: 'Here is exactly what you receive when you ask for your mockup.',
+  items: [
+    { n: '01', title: 'Personalized concept', text: 'A visual direction inspired by your business, its atmosphere and its identity.' },
+    { n: '02', title: 'Desktop and mobile preview', text: 'See how your website could look across different screen sizes.' },
+    { n: '03', title: 'No commitment', text: 'Explore the concept before deciding whether to move forward.' },
+    { n: '04', title: 'A clear next step', text: 'If the concept feels right, we discuss the complete website project together.' },
+  ],
+  note: 'The mockup is a design of your homepage, not a working website. Building, hosting and the other pages come later, only if you choose to go ahead.',
 }
 
 export const HOW = {
@@ -73,6 +89,10 @@ export const WORK = {
       name: 'Lino Coffee House',
       description: 'Morning light, warm oak and slow pours. A calm, minimal site that puts the coffee first and the opening hours one tap away.',
       direction: ['Cream backgrounds', 'Warm wood', 'Minimal typography', 'Natural daylight'],
+      mood: 'Warm & minimal',
+      backdrop: '#E6D7BE',
+      palette: ['#F3EDE2', '#C98B4E', '#2E2119'],
+      typeface: 'Instrument Serif',
     },
     {
       id: 'alati' as ConceptId,
@@ -82,6 +102,10 @@ export const WORK = {
       name: 'Alati Kitchen',
       description: 'An editorial layout built like a magazine spread. Refined plates, a seasonal menu that reads well on a phone, and reservations always in reach.',
       direction: ['Elegant composition', 'Editorial typography', 'Refined food photography', 'Sophisticated atmosphere'],
+      mood: 'Elegant & editorial',
+      backdrop: '#CBCDB6',
+      palette: ['#EEE8DD', '#7A9A62', '#29261F'],
+      typeface: 'Cormorant Garamond',
     },
     {
       id: 'nyxta' as ConceptId,
@@ -91,6 +115,10 @@ export const WORK = {
       name: 'Nyxta Bar',
       description: 'Low light, bold type and a drinks list that feels like the room. Built for the people deciding where tonight starts.',
       direction: ['Atmospheric photography', 'Dark visual identity', 'Strong typography', 'Contemporary nightlife'],
+      mood: 'Dark & atmospheric',
+      backdrop: '#14282D',
+      palette: ['#0E1E22', '#D9A1B7', '#EDE6E9'],
+      typeface: 'Big Shoulders Display',
     },
   ],
 }
@@ -98,7 +126,9 @@ export const WORK = {
 export const DIFFERENT = {
   kicker: 'About Kerasma',
   title: 'More than just another website.',
-  lede: 'Kerasma is a small, independent studio that only designs for hospitality. Cafés, bars and restaurants are not one client type among many. They are the whole job.',
+  lede: 'Kerasma is an independent design studio dedicated to cafés, bars and restaurants. We believe every place has its own personality, and its website should reflect it.',
+  focus: 'Hospitality is not one client type among many for us. It is the whole job.',
+  based: 'Independent studio · Based in Nicosia, Cyprus',
   items: [
     { n: '01', title: 'A design made for your place.', text: 'Your website should feel like an extension of your physical business.' },
     { n: '02', title: 'See before you commit.', text: "Start with a free personalized mockup. Know what you're getting before moving forward." },
@@ -106,6 +136,14 @@ export const DIFFERENT = {
     { n: '04', title: 'Made for every screen.', text: 'A beautiful and intuitive experience on desktop, tablet and mobile.' },
   ],
 }
+
+/**
+ * Optional founder introduction for the About section. It stays hidden while
+ * this is null. To show it, fill in real details, for example:
+ * { name: 'Your name', role: 'Founder & designer', text: 'Two or three honest sentences.', photo: 'founder.jpg' }
+ * (photo: a real portrait placed in public/assets/, or leave it out).
+ */
+export const FOUNDER: { name: string; role: string; text: string; photo?: string } | null = null
 
 export const FEATURES = {
   title: "Everything your customers need. Nothing they don't.",
@@ -135,20 +173,36 @@ export const FAQ = {
   title: 'Before we get started.',
   items: [
     {
-      q: 'Is the website mockup really free?',
-      a: 'Yes. We design a personalized visual mockup of your homepage at no cost. You do not need to buy the complete website to receive it.',
+      q: 'What exactly is the free mockup?',
+      a: 'A personalized design of your homepage: the look, the layout and the feel of your future website, shown on desktop and mobile. It is a visual concept, not a working website. Building, hosting and the other pages come later, only if you decide to go ahead.',
     },
     {
-      q: 'What do I receive in the free mockup?',
-      a: 'A personalized homepage design concept for your business: the look, the layout and the feel, shown on desktop and mobile. It is a visual design, not a working website. Hosting, development and the other pages come later, only if you decide to go ahead.',
+      q: 'Is there really no obligation?',
+      a: 'Yes. The mockup costs nothing and you do not need to buy anything to receive it. If it is not for you, you simply say no.',
     },
     {
-      q: 'Am I obligated to purchase the website afterward?',
-      a: 'No. The mockup is there to help you see the possibilities before you decide. If it is not for you, you simply say no.',
+      q: 'How long does it take?',
+      a: 'It depends on your place and on how much we already know about it. When we reply to your request, we tell you when to expect your mockup.',
     },
     {
-      q: 'How long does the process take?',
-      a: 'It depends on your project. After a first conversation about your place, we tell you when to expect your mockup, and later the full website if you choose to continue.',
+      q: 'What happens if I like the design?',
+      a: 'We talk about the complete website: the pages and features your place needs, the timing and the price. You decide only once everything is clear.',
+    },
+    {
+      q: 'How much does a complete website cost?',
+      a: 'It depends on what your place needs. After the mockup, we send you a clear quote based on your requirements, with no surprises.',
+    },
+    {
+      q: 'Do you only work with cafés and restaurants?',
+      a: 'Hospitality is our specialization: cafés, coffee shops, restaurants and bars. If your business is close to that world, ask us. If we are not the right fit, we will tell you honestly.',
+    },
+    {
+      q: 'Can you redesign an existing website?',
+      a: 'Yes. Add your current website to the request and your mockup will show a new direction for it.',
+    },
+    {
+      q: 'Do you work with businesses outside Cyprus?',
+      a: 'We are based in Nicosia, Cyprus. If your business is somewhere else, send your request anyway and we will tell you whether we can take it on.',
     },
     {
       q: 'Can the website reflect my existing brand?',
@@ -159,16 +213,8 @@ export const FAQ = {
       a: 'Yes, depending on the project. We can design a real menu page that is easy to read on a phone and connect the reservation system you already use. We agree on this together before anything is built.',
     },
     {
-      q: 'Will my website work on mobile?',
-      a: 'Yes. We design for the phone first, because that is where most people look for a place to eat or drink. Then we make sure it looks just as good on tablet and desktop.',
-    },
-    {
       q: 'I already have Instagram. Do I need a website?',
       a: 'Instagram is great for showing your atmosphere. A website is where people check your menu, opening hours and location, and it is what Google and Maps can read and show. The two work best together.',
-    },
-    {
-      q: 'How much does a complete website cost?',
-      a: 'It depends on what your place needs. Tell us about your business and we will send you a clear quote based on your requirements, with no surprises.',
     },
   ],
 }
@@ -186,6 +232,7 @@ export const FORM = {
   sending: 'Sending your request…',
   privacy: 'We only use your details to prepare your mockup and reply to you. No newsletter, no sharing, no spam.',
   types: ['Café', 'Restaurant', 'Bar', 'Other'],
+  steps: ['You tell us about your place.', 'We design your homepage mockup.', 'You decide. No obligation.'],
   success: {
     title: 'Thank you. Your request is in.',
     body: "We'll look at your place and get back to you by email to talk about your mockup.",

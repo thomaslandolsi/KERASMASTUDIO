@@ -32,7 +32,7 @@ export function Footer() {
             <p className="eyebrow text-powder">Contact</p>
             <ul className="mt-5 space-y-2 text-[16px]">
               <li><a href={`mailto:${CONTACT_EMAIL}`} className="text-link tap text-cream">{CONTACT_EMAIL}</a></li>
-              <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-link tap text-cream">Instagram {INSTAGRAM_HANDLE}</a></li>
+              {INSTAGRAM_URL && <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-link tap text-cream">Instagram {INSTAGRAM_HANDLE}</a></li>}
               <li className="text-powder-2">Based in Nicosia, Cyprus</li>
             </ul>
           </div>
