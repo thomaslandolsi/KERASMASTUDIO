@@ -5,6 +5,7 @@ import { useReveal } from '../hooks/useReveal'
 import { Button } from './Button'
 import { BrowserFrame, PhoneFrame } from './Frames'
 import { MOCKS } from './mock/Mocks'
+import { Mixed } from './Mixed'
 
 type Concept = (typeof WORK.concepts)[number]
 
@@ -56,7 +57,7 @@ function ConceptRow({ c, flip, onOpen }: { c: Concept; flip: boolean; onOpen: (i
           {c.label}
         </h3>
         <p className="rv-i mt-1 text-[15px] font-medium text-ink-2">{c.name} · fictional business</p>
-        <div className="rv-i mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-navy">
+        <div className="rv-i mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-navy">
           <span className="font-semibold">{c.mood}</span>
           <span className="flex items-center gap-1.5" aria-label={`Palette: ${c.palette.join(', ')}`}>
             {c.palette.map((hex) => (
@@ -68,7 +69,7 @@ function ConceptRow({ c, flip, onOpen }: { c: Concept; flip: boolean; onOpen: (i
         <p className="rv-i mt-5 text-[17px] text-ink-2" style={{ maxWidth: '40ch' }}>{c.description}</p>
         <ul className="rv-i mt-6 flex flex-wrap gap-2" aria-label="Visual direction">
           {c.direction.map((d) => (
-            <li key={d} className="rounded-full border border-navy/20 px-3 py-1 text-[13.5px] text-navy">{d}</li>
+            <li key={d} className="rounded-full border border-navy/20 px-3 py-1 text-[14.5px] text-navy">{d}</li>
           ))}
         </ul>
         <button type="button" onClick={() => onOpen(c.id)} className="btn btn-ghost btn-sm rv-i mt-8 text-navy">
@@ -148,10 +149,10 @@ export function Work() {
         <div ref={head} className="rv max-w-[980px]">
           <p className="eyebrow rv-i text-ink-2">Our work · Website concepts</p>
           <h2 id="work-title" className="rv-i mt-5 text-[clamp(40px,5.4vw,84px)] font-extrabold text-navy">
-            {WORK.title}
+            <Mixed text={WORK.title} light="Different places." block />
           </h2>
           <p className="rv-i mt-6 text-[18px] text-ink-2" style={{ maxWidth: '48ch' }}>{WORK.lede}</p>
-          <p className="rv-i mt-6 flex items-start gap-3 text-[14.5px] text-ink-2" style={{ maxWidth: '62ch' }}>
+          <p className="rv-i mt-6 flex items-start gap-3 text-[15.5px] text-ink-2" style={{ maxWidth: '62ch' }}>
             <span className="mt-[7px] inline-block h-2 w-2 shrink-0 rounded-full bg-butter" aria-hidden="true" />
             {WORK.note}
           </p>

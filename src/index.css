@@ -279,3 +279,6 @@ input.field-input { padding-right: 44px; }
 @media (prefers-reduced-motion: reduce) {
   .rv:not(.in) .feat-line { transform: none; }
 }
+
+/* Two-weight titles (see Mixed.tsx) */
+.t-light { font-weight: 300; letter-spacing: -0.03em; }

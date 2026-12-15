@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import { CONTACT_EMAIL, FAQ } from '../content'
 import { useReveal } from '../hooks/useReveal'
+import { Mixed } from './Mixed'
 
 export function Faq() {
   const ref = useReveal<HTMLDivElement>({ threshold: 0.08 })
@@ -12,7 +13,7 @@ export function Faq() {
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-[calc(var(--nav-h)+48px)]">
             <p className="eyebrow rv-i text-ink-2">FAQ</p>
-            <h2 id="faq-title" className="rv-i mt-5 text-[clamp(38px,4.4vw,68px)] font-extrabold text-navy">{FAQ.title}</h2>
+            <h2 id="faq-title" className="rv-i mt-5 text-[clamp(34px,3.6vw,56px)] font-extrabold text-navy"><Mixed text={FAQ.title} light="Before we" /></h2>
             <p className="rv-i mt-6 text-[17px] text-ink-2">
               Another question? Write to{' '}
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-link font-semibold text-navy">{CONTACT_EMAIL}</a>

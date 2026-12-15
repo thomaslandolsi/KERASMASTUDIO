@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { AlertCircle, ArrowUpRight, Check, CheckCircle2, Loader2, Lock, Mail } from 'lucide-react'
 import { CONTACT_EMAIL, FORM } from '../content'
 import { useReveal } from '../hooks/useReveal'
+import { Mixed } from './Mixed'
 
 /**
  * Mockup request form.
@@ -71,7 +72,7 @@ function Field({
         {label}
         {optional && <span className="text-[13px] font-normal text-ink-2">Optional</span>}
       </label>
-      {hint && <p id={`${id}-hint`} className="mt-1 text-[13.5px] text-ink-2">{hint}</p>}
+      {hint && <p id={`${id}-hint`} className="mt-1 text-[14.5px] text-ink-2">{hint}</p>}
       <div className="field-wrap relative mt-2">
         {children}
         <span className={`field-ok pointer-events-none absolute right-3.5 top-[17px] inline-flex h-5 w-5 items-center justify-center rounded-full bg-navy text-cream ${valid ? 'is-on' : ''}`} aria-hidden="true">
@@ -187,7 +188,7 @@ export function RequestForm() {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--nav-h)+48px)]">
             <p className="eyebrow rv-i text-ink-2">Free mockup request</p>
-            <h2 id="request-title" className="rv-i mt-5 text-[clamp(38px,4.6vw,72px)] font-extrabold text-navy">{FORM.title}</h2>
+            <h2 id="request-title" className="rv-i mt-5 text-[clamp(38px,4.6vw,72px)] font-extrabold text-navy"><Mixed text={FORM.title} light="Let's bring" /></h2>
             <p className="rv-i mt-6 text-[18px] text-ink-2" style={{ maxWidth: '40ch' }}>{FORM.lede}</p>
             <ol className="rv-i mt-10 space-y-4 text-[16px] text-navy">
               {FORM.steps.map((t, i) => (
@@ -314,7 +315,7 @@ export function RequestForm() {
                       </>
                     )}
                   </button>
-                  <p className="flex items-start gap-2 text-[13.5px] text-ink-2 sm:max-w-[34ch]">
+                  <p className="flex items-start gap-2 text-[14.5px] text-ink-2 sm:max-w-[34ch]">
                     <Lock size={15} className="mt-[3px] shrink-0" aria-hidden="true" /> {FORM.privacy}
                   </p>
                 </div>

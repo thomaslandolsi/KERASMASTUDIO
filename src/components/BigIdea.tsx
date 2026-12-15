@@ -4,7 +4,6 @@ import { BIG_IDEA, type ConceptId } from '../content'
 import { useReveal } from '../hooks/useReveal'
 import { BrowserFrame, PhoneFrame } from './Frames'
 import { MOCKS } from './mock/Mocks'
-import { QuarterCircle } from './Shapes'
 
 const TYPES: { label: string; id: ConceptId; form: string }[] = [
   { label: 'Café', id: 'lino', form: 'Café' },
@@ -54,7 +53,7 @@ export function BigIdea() {
               </span>
               <div>
                 <h3 className="text-[clamp(19px,1.45vw,22px)] font-bold leading-[1.2] text-navy sm:mt-5">{b.title}</h3>
-                <p className="mt-2 text-[15.5px] text-ink-2" style={{ maxWidth: '30ch' }}>{b.text}</p>
+                <p className="mt-2 text-[16.5px] leading-snug text-ink-2" style={{ maxWidth: '30ch' }}>{b.text}</p>
               </div>
             </li>
           ))}
@@ -62,7 +61,7 @@ export function BigIdea() {
 
         {/* The one interactive moment: the visitor puts their own name into a mockup */}
         <div ref={tryRef} className="rv relative mt-20 overflow-hidden rounded-[28px] bg-navy text-cream sm:mt-28">
-          <QuarterCircle className="pointer-events-none absolute -right-px -top-px w-[38%] max-w-[360px] opacity-[0.12]" color="var(--color-powder)" />
+          
           <div className="relative grid grid-cols-1 gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
             <div className="on-dark lg:col-span-4">
               <p className="eyebrow rv-i text-butter">{BIG_IDEA.tryKicker}</p>

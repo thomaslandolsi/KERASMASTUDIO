@@ -3,6 +3,7 @@ import { FEATURES } from '../content'
 import { useReveal } from '../hooks/useReveal'
 import { PhoneFrame } from './Frames'
 import { asset } from './mock/Mocks'
+import { Mixed } from './Mixed'
 
 type Callout = (typeof FEATURES.callouts)[number]
 
@@ -117,7 +118,7 @@ export function Features() {
         <div ref={head} className="rv mx-auto max-w-[900px] text-center">
           <p className="eyebrow rv-i text-ink-2">Features</p>
           <h2 id="features-title" className="rv-i mt-5 text-[clamp(36px,4.6vw,72px)] font-extrabold text-navy">
-            {FEATURES.title}
+            <Mixed text={FEATURES.title} light="Nothing they don't." block />
           </h2>
           <p className="rv-i mx-auto mt-6 text-[18px] text-ink-2" style={{ maxWidth: '48ch' }}>{FEATURES.lede}</p>
         </div>

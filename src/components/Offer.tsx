@@ -1,7 +1,6 @@
 import { OFFER } from '../content'
 import { useReveal } from '../hooks/useReveal'
 import { Button } from './Button'
-import { HalfCircle } from './Shapes'
 
 /** What the free mockup includes: an editorial 2x2 of numbered promises, no cards. */
 export function Offer() {
@@ -9,20 +8,19 @@ export function Offer() {
   const list = useReveal<HTMLOListElement>({ threshold: 0.15 })
   return (
     <section id="how" className="relative overflow-hidden bg-cream-2 py-24 sm:py-32 lg:py-40" aria-labelledby="offer-title">
-      <HalfCircle className="pointer-events-none absolute -right-24 -top-px w-[340px] rotate-180 opacity-60 sm:w-[460px]" color="var(--color-powder)" />
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[max(24px,4.2vw)]">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
           <div ref={head} className="rv lg:col-span-5">
             <div className="lg:sticky lg:top-[calc(var(--nav-h)+48px)]">
               <p className="eyebrow rv-i text-ink-2">{OFFER.kicker}</p>
               <h2 id="offer-title" className="rv-i mt-5 text-[clamp(38px,4.6vw,72px)] font-extrabold text-navy">
-                Your future <span className="whitespace-nowrap">website<span className="kdot" /></span>{' '}
+                <span className="t-light">Your future <span className="whitespace-nowrap">website<span className="kdot" /></span></span>{' '}
                 <span className="block">Before you spend a <span className="whitespace-nowrap">cent<span className="kdot" /></span></span>
               </h2>
               <p className="rv-i mt-6 text-[18px] text-ink-2" style={{ maxWidth: '38ch' }}>{OFFER.lede}</p>
               <div className="rv-i mt-9 flex flex-col items-start gap-4">
                 <Button />
-                <p className="text-[14.5px] font-medium text-ink-2">Free personalized mockup · No obligation</p>
+                <p className="text-[15.5px] font-medium text-ink-2">Free personalized mockup · No obligation</p>
               </div>
             </div>
           </div>
@@ -43,7 +41,7 @@ export function Offer() {
                 </li>
               ))}
             </ol>
-            <p className="mt-8 flex items-start gap-3 text-[14.5px] text-ink-2" style={{ maxWidth: '64ch' }}>
+            <p className="mt-8 flex items-start gap-3 text-[15.5px] text-ink-2" style={{ maxWidth: '64ch' }}>
               <span className="mt-[7px] inline-block h-2 w-2 shrink-0 rounded-full bg-butter" aria-hidden="true" />
               {OFFER.note}
             </p>
