@@ -8,7 +8,7 @@ export function Offer() {
   const head = useReveal<HTMLDivElement>()
   const list = useReveal<HTMLOListElement>({ threshold: 0.15 })
   return (
-    <section id="offer" className="relative overflow-hidden bg-cream-2 py-24 sm:py-32 lg:py-40" aria-labelledby="offer-title">
+    <section id="how" className="relative overflow-hidden bg-cream-2 py-24 sm:py-32 lg:py-40" aria-labelledby="offer-title">
       <HalfCircle className="pointer-events-none absolute -right-24 -top-px w-[340px] rotate-180 opacity-60 sm:w-[460px]" color="var(--color-powder)" />
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[max(24px,4.2vw)]">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">

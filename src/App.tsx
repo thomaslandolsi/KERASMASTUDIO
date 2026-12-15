@@ -2,10 +2,8 @@ import { BigIdea } from './components/BigIdea'
 import { Different } from './components/Different'
 import { Faq } from './components/Faq'
 import { Features } from './components/Features'
-import { FinalCta } from './components/FinalCta'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
-import { HowItWorks } from './components/HowItWorks'
 import { Nav } from './components/Nav'
 import { Offer } from './components/Offer'
 import { RequestForm } from './components/RequestForm'
@@ -25,12 +23,10 @@ export default function App() {
         <BigIdea />
         <Offer />
         <Work />
-        <HowItWorks />
         <Different />
         <Features />
         <Statement />
         <Faq />
-        <FinalCta />
         <RequestForm />
       </main>
       <Footer />

@@ -26,20 +26,22 @@ export function Features() {
           </h2>
           <p className="rv-i mx-auto mt-6 text-[18px] text-ink-2" style={{ maxWidth: '50ch' }}>{FEATURES.lede}</p>
         </div>
-        <ul ref={grid} className="rv mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-[24px] bg-navy/12 sm:mt-20 sm:grid-cols-2 lg:grid-cols-4">
+        <ul ref={grid} className="rv mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-[24px] bg-navy/12 sm:mt-20 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.items.map((f) => {
             const Icon = ICONS[f.icon]
             return (
-              <li key={f.title} className="rv-i group bg-cream p-7 transition-colors duration-500 hover:bg-[#fbf9f4] sm:p-8">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-cream-2 text-navy transition-[background-color,transform] duration-500 group-hover:-rotate-6 group-hover:bg-butter" style={{ transitionTimingFunction: 'var(--ease-out-soft)' }}>
+              <li key={f.title} className="rv-i group flex items-start gap-4 bg-cream px-5 py-5 transition-colors duration-500 hover:bg-[#fbf9f4] sm:block sm:p-8">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream-2 sm:h-12 sm:w-12 text-navy transition-[background-color,transform] duration-500 group-hover:-rotate-6 group-hover:bg-butter" style={{ transitionTimingFunction: 'var(--ease-out-soft)' }}>
                   <Icon size={21} aria-hidden="true" />
                 </span>
-                <h3 className="mt-6 font-display text-[19px] font-bold tracking-[-0.02em] text-navy">{f.title}</h3>
-                <p className="mt-2 text-[15.5px] text-ink-2">{f.text}</p>
+                <div>
+                  <h3 className="font-display text-[17px] font-bold tracking-[-0.02em] text-navy sm:mt-6 sm:text-[19px]">{f.title}</h3>
+                  <p className="mt-1 text-[15px] text-ink-2 sm:mt-2 sm:text-[15.5px]">{f.text}</p>
+                </div>
               </li>
             )
           })}
-          <li className="rv-i flex flex-col justify-between bg-navy p-7 text-cream sm:p-8">
+          <li className="rv-i flex flex-col justify-between bg-navy p-6 text-cream sm:p-8">
             <p className="font-display text-[19px] font-bold leading-snug tracking-[-0.02em]">Not sure what you need?</p>
             <a href="#request" className="text-link mt-6 w-fit font-semibold text-butter">Start with the free mockup ↗</a>
           </li>

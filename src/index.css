@@ -260,11 +260,3 @@ input.field-input { padding-right: 44px; }
   .live-float, .live-spin, .live-pulse { animation: none !important; }
 }
 
-/* How it works: steps light up as the line reaches them */
-.step-dot { transition-timing-function: var(--ease-out-soft); }
-.step.lit .step-dot { background: var(--color-butter); border-color: var(--color-butter); transform: scale(1.08); }
-.step > div, .step > :last-child { transition: opacity .8s var(--ease-out-soft), transform .8s var(--ease-out-soft); }
-.step:not(.lit) > div:nth-of-type(1), .step:not(.lit) > :last-child { opacity: .35; transform: translateY(14px); }
-@media (prefers-reduced-motion: reduce) {
-  .step:not(.lit) > div:nth-of-type(1), .step:not(.lit) > :last-child { opacity: 1; transform: none; }
-}

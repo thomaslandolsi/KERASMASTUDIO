@@ -52,9 +52,9 @@ export const BIG_IDEA = {
 }
 
 export const OFFER = {
-  kicker: 'The free mockup',
+  kicker: 'How it works',
   title: 'Your future website. Before you spend a cent.',
-  lede: 'Here is exactly what you receive when you ask for your mockup.',
+  lede: 'You tell us about your place. Here is exactly what you get back.',
   items: [
     { n: '01', title: 'Personalized concept', text: 'A visual direction inspired by your business, its atmosphere and its identity.' },
     { n: '02', title: 'Desktop and mobile preview', text: 'See how your website could look across different screen sizes.' },
@@ -62,16 +62,6 @@ export const OFFER = {
     { n: '04', title: 'A clear next step', text: 'If the concept feels right, we discuss the complete website project together.' },
   ],
   note: 'The mockup is a design of your homepage, not a working website. Building, hosting and the other pages come later, only if you choose to go ahead.',
-}
-
-export const HOW = {
-  title: 'From your place to your screen.',
-  lede: 'Getting a beautiful website starts with a simple conversation.',
-  steps: [
-    { n: '01', title: 'Tell us about your place.', text: 'Share your business, your style and what makes it special.' },
-    { n: '02', title: 'Receive your free mockup.', text: 'We design a personalized visual concept so you can see what your website could look like.' },
-    { n: '03', title: 'Make it a reality.', text: 'If you love the direction, we can discuss turning your mockup into a fully functional website.' },
-  ],
 }
 
 export type ConceptId = 'lino' | 'alati' | 'nyxta'
@@ -131,9 +121,7 @@ export const DIFFERENT = {
   based: 'Independent studio · Based in Nicosia, Cyprus',
   items: [
     { n: '01', title: 'A design made for your place.', text: 'Your website should feel like an extension of your physical business.' },
-    { n: '02', title: 'See before you commit.', text: "Start with a free personalized mockup. Know what you're getting before moving forward." },
-    { n: '03', title: 'Designed for real customers.', text: 'Make it easy for visitors to discover your menu, location, opening hours and reservation options.' },
-    { n: '04', title: 'Made for every screen.', text: 'A beautiful and intuitive experience on desktop, tablet and mobile.' },
+    { n: '02', title: 'Designed for real customers.', text: 'Make it easy for visitors to discover your menu, location, opening hours and reservation options.' },
   ],
 }
 
@@ -217,12 +205,6 @@ export const FAQ = {
       a: 'Instagram is great for showing your atmosphere. A website is where people check your menu, opening hours and location, and it is what Google and Maps can read and show. The two work best together.',
     },
   ],
-}
-
-export const FINAL = {
-  title: 'Your place deserves to be seen.',
-  body: "Let's show you what your business could look like online. Your personalized mockup starts here.",
-  reassurance: 'Free. Personalized. No obligation.',
 }
 
 export const FORM = {
