@@ -26,6 +26,12 @@ Pour republier après une modification : `npm run build`, puis pousser le conten
 - Restent en anglais : le slogan, le nom et les maquettes de concepts. Lettres grecques en Manrope (Montserrat et DM Sans n'en ont pas)
 - Les demandes envoyées depuis la page grecque portent `language: Greek (EL)` et `[EL]` dans le sujet
 
+## Confidentialité, WhatsApp, délai
+
+- Page de confidentialité : `privacy.html` et `el/privacy.html`, textes dans `src/privacy.content.ts`. Lien sous le bouton du formulaire et dans le pied de page
+- WhatsApp : `WHATSAPP_NUMBER` dans `src/content.en.ts`, lien sous le formulaire et dans le pied de page
+- Délai annoncé : maquette sous 48 heures, partout (EN et EL)
+
 ## Formulaire (Formspree)
 
 Les demandes partent vers Formspree, qui les transmet par email. L'identifiant du formulaire est lu dans `VITE_FORMSPREE_ID` au moment du build (fichier `.env`, jamais commité).

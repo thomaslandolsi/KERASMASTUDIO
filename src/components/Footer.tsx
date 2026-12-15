@@ -1,4 +1,5 @@
-import { CONTACT_EMAIL, CTA, FOOTER, INSTAGRAM_HANDLE, INSTAGRAM_URL, NAV } from '../content'
+import { CONTACT_EMAIL, CTA, FOOTER, FORM, INSTAGRAM_HANDLE, INSTAGRAM_URL, NAV, WHATSAPP_DISPLAY, whatsappUrl } from '../content'
+import { ROOT } from '../i18n'
 import { Logo, Slogan } from './Logo'
 import { Circle } from './Shapes'
 
@@ -32,13 +33,21 @@ export function Footer() {
             <p className="eyebrow text-powder">{FOOTER.contact}</p>
             <ul className="mt-5 space-y-2 text-[16px]">
               <li><a href={`mailto:${CONTACT_EMAIL}`} className="text-link tap text-cream">{CONTACT_EMAIL}</a></li>
+              <li>
+                <a href={whatsappUrl(FORM.whatsapp.text)} target="_blank" rel="noopener noreferrer" className="text-link tap whitespace-nowrap text-cream">
+                  {`${FOOTER.whatsapp} ${WHATSAPP_DISPLAY}`}
+                </a>
+              </li>
               {INSTAGRAM_URL && <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-link tap text-cream">Instagram {INSTAGRAM_HANDLE}</a></li>}
               <li className="text-powder-2">{FOOTER.based}</li>
             </ul>
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t sm:mt-16 border-cream/15 pt-6 text-[13.5px] text-powder-2 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} Kerasma Studio. {FOOTER.rights}</p>
+          <p>
+            © {new Date().getFullYear()} Kerasma Studio. {FOOTER.rights}{' '}
+            <a href={`${ROOT}privacy.html`} className="text-link tap ml-2 text-cream">{FOOTER.privacy}</a>
+          </p>
           <p style={{ maxWidth: '70ch' }}>{FOOTER.disclaimer}</p>
         </div>
       </div>

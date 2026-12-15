@@ -5,6 +5,10 @@ export const CONTACT_EMAIL = 'kerasma.studio@gmail.com'
 // Leave empty until the account exists: every Instagram link stays hidden while it is ''.
 export const INSTAGRAM_URL = ''
 export const INSTAGRAM_HANDLE = '@kerasma.studio'
+// WhatsApp: Thomas's number, international format without + or spaces.
+export const WHATSAPP_NUMBER = '33642249526'
+export const WHATSAPP_DISPLAY = '+33 6 42 24 95 26'
+export const whatsappUrl = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 
 export const CTA: string = 'Get your free mockup'
 export const CTA_SECONDARY: string = 'Explore our work'
@@ -33,7 +37,7 @@ export const HERO = {
   eyebrow: 'Websites for cafés, bars & restaurants',
   sub: 'Your future website, designed before you commit.',
   body: 'We create beautiful, personalized website mockups for cafés, bars and restaurants, so you can see exactly what your online presence could look like before investing.',
-  reassurance: 'Free personalized mockup · No obligation',
+  reassurance: 'Free mockup within 48 hours · No obligation',
   srTitle: 'Kerasma Studio: web design for hospitality',
   mockAria: 'Homepage concept for Lino Coffee House, a fictional café',
   mockSr: 'Homepage concept for Lino Coffee House, a fictional café, shown on a laptop and a phone.',
@@ -213,7 +217,7 @@ export const FAQ = {
     },
     {
       q: 'How long does it take?',
-      a: 'It depends on your place and on how much we already know about it. When we reply to your request, we tell you when to expect your mockup.',
+      a: 'We send you your mockup within 48 hours of receiving your request.',
     },
     {
       q: 'What happens if I like the design?',
@@ -302,6 +306,8 @@ export const FORM = {
   submit: 'Request my free mockup',
   sending: 'Sending your request…',
   privacy: 'We only use your details to prepare your mockup and reply to you. No newsletter, no sharing, no spam.',
+  privacyLink: 'Privacy policy',
+  whatsapp: { lead: 'Prefer WhatsApp?', link: 'Message us', text: "Hi Kerasma Studio, I'd like a free mockup for my place." },
   /** value goes to Formspree (always English), label is shown. */
   types: [
     { value: 'Café', label: 'Café' },
@@ -309,10 +315,10 @@ export const FORM = {
     { value: 'Bar', label: 'Bar' },
     { value: 'Other', label: 'Other' },
   ],
-  steps: ['You tell us about your place.', 'We design your homepage mockup.', 'You decide. No obligation.'],
+  steps: ['You tell us about your place.', 'We design your homepage mockup within 48 hours.', 'You decide. No obligation.'],
   success: {
     title: 'Thank you. Your request is in.',
-    body: "We'll look at your place and get back to you by email to talk about your mockup.",
+    body: "We'll look at your place and email you your mockup within 48 hours.",
   },
   notConnected: {
     title: 'Our request form is not connected yet.',
@@ -331,6 +337,8 @@ export const FOOTER = {
   contact: 'Contact',
   based: 'Based in Nicosia, Cyprus',
   rights: 'All rights reserved.',
+  privacy: 'Privacy policy',
+  whatsapp: 'WhatsApp',
   description: 'A small independent web design studio for cafés, coffee shops, bars and restaurants. Every project starts with a free personalized mockup.',
   disclaimer: 'Lino Coffee House, Alati Kitchen and Nyxta Bar are fictional businesses created as design concepts. Imagery is AI generated.',
 }

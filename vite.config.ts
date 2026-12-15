@@ -10,7 +10,14 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     assetsInlineLimit: 0,
-    // Two pages, one bundle: English at the root, Greek in el/.
-    rollupOptions: { input: { main: resolve(import.meta.dirname, 'index.html'), el: resolve(import.meta.dirname, 'el/index.html') } },
+    // Four pages, one bundle: the site and its privacy policy, English at the root, Greek in el/.
+    rollupOptions: {
+      input: {
+        main: resolve(import.meta.dirname, 'index.html'),
+        el: resolve(import.meta.dirname, 'el/index.html'),
+        privacy: resolve(import.meta.dirname, 'privacy.html'),
+        'el-privacy': resolve(import.meta.dirname, 'el/privacy.html'),
+      },
+    },
   },
 })

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { AlertCircle, ArrowUpRight, Check, CheckCircle2, Loader2, Lock, Mail } from 'lucide-react'
-import { CONTACT_EMAIL, FORM } from '../content'
-import { LANG } from '../i18n'
+import { CONTACT_EMAIL, FORM, whatsappUrl } from '../content'
+import { LANG, ROOT } from '../i18n'
 import { useReveal } from '../hooks/useReveal'
 import { Mixed } from './Mixed'
 
@@ -321,9 +321,19 @@ export function RequestForm() {
                     )}
                   </button>
                   <p className="flex items-start gap-2 text-[14.5px] text-ink-2 sm:max-w-[34ch]">
-                    <Lock size={15} className="mt-[3px] shrink-0" aria-hidden="true" /> {FORM.privacy}
+                    <Lock size={15} className="mt-[3px] shrink-0" aria-hidden="true" />
+                    <span>
+                      {FORM.privacy}{' '}
+                      <a href={`${ROOT}privacy.html`} className="text-link font-semibold text-navy">{FORM.privacyLink}</a>
+                    </span>
                   </p>
                 </div>
+                <p className="mt-6 border-t border-navy/10 pt-5 text-[15.5px] text-ink-2">
+                  {FORM.whatsapp.lead}{' '}
+                  <a href={whatsappUrl(FORM.whatsapp.text)} target="_blank" rel="noopener noreferrer" className="text-link font-semibold text-navy">
+                    {FORM.whatsapp.link} <span aria-hidden="true">↗</span>
+                  </a>
+                </p>
                 <p className="sr-only" role="status" aria-live="polite">{status === 'sending' ? FORM.sending : ''}</p>
               </form>
             )}

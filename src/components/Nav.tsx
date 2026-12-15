@@ -84,12 +84,13 @@ export function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div
-        className="absolute inset-0 transition-[opacity,box-shadow] duration-500"
+        className="absolute inset-0 transition-[background-color,box-shadow] duration-500"
+        // Near-solid cream once scrolled, so the logo never sits on a photo. No opacity fade
+        // on the blurred layer: iOS Safari can drop the backdrop (and the colour) when both are animated.
         style={{
-          opacity: scrolled ? 1 : 0,
-          background: 'rgb(246 243 235 / 0.82)',
-          backdropFilter: 'blur(16px) saturate(1.2)',
-          WebkitBackdropFilter: 'blur(16px) saturate(1.2)',
+          backgroundColor: scrolled ? 'rgb(246 243 235 / 0.94)' : 'rgb(246 243 235 / 0)',
+          backdropFilter: scrolled ? 'blur(14px)' : 'none',
+          WebkitBackdropFilter: scrolled ? 'blur(14px)' : 'none',
           boxShadow: scrolled ? '0 1px 0 rgb(23 43 69 / 0.08)' : 'none',
         }}
         aria-hidden="true"
