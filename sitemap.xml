@@ -12,4 +12,16 @@
     <xhtml:link rel="alternate" hreflang="el" href="https://thomaslandolsi.github.io/KERASMASTUDIO/el/" />
     <lastmod>2026-12-15</lastmod>
   </url>
+  <url>
+    <loc>https://thomaslandolsi.github.io/KERASMASTUDIO/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thomaslandolsi.github.io/KERASMASTUDIO/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://thomaslandolsi.github.io/KERASMASTUDIO/el/privacy.html" />
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://thomaslandolsi.github.io/KERASMASTUDIO/el/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thomaslandolsi.github.io/KERASMASTUDIO/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://thomaslandolsi.github.io/KERASMASTUDIO/el/privacy.html" />
+    <lastmod>2026-12-15</lastmod>
+  </url>
 </urlset>
