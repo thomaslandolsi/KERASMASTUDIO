@@ -1,0 +1,137 @@
+import { useEffect, useRef, useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import { CTA, NAV, INSTAGRAM_HANDLE, CONTACT_EMAIL } from '../content'
+import { Logo, Slogan } from './Logo'
+
+export function Nav() {
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const menuBtn = useRef<HTMLButtonElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    let last = false
+    const on = () => {
+      const s = window.scrollY > 12
+      if (s !== last) {
+        last = s
+        setScrolled(s)
+      }
+    }
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
+
+  // Mobile menu: lock scroll, close on Escape, keep focus inside.
+  useEffect(() => {
+    if (!open) return
+    document.documentElement.style.overflow = 'hidden'
+    const first = panel.current?.querySelector<HTMLElement>('a,button')
+    first?.focus()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        menuBtn.current?.focus()
+      }
+      if (e.key === 'Tab' && panel.current) {
+        const f = [...panel.current.querySelectorAll<HTMLElement>('a,button')]
+        const a = f[0]
+        const z = f[f.length - 1]
+        if (e.shiftKey && document.activeElement === a) {
+          e.preventDefault()
+          z.focus()
+        } else if (!e.shiftKey && document.activeElement === z) {
+          e.preventDefault()
+          a.focus()
+        }
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.documentElement.style.overflow = ''
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  const close = () => setOpen(false)
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div
+        className="absolute inset-0 transition-[opacity,box-shadow] duration-500"
+        style={{
+          opacity: scrolled ? 1 : 0,
+          background: 'rgb(246 243 235 / 0.82)',
+          backdropFilter: 'blur(16px) saturate(1.2)',
+          WebkitBackdropFilter: 'blur(16px) saturate(1.2)',
+          boxShadow: scrolled ? '0 1px 0 rgb(23 43 69 / 0.08)' : 'none',
+        }}
+        aria-hidden="true"
+      />
+      <nav aria-label="Main" className="relative mx-auto flex h-[var(--nav-h)] max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-[max(24px,4.2vw)]">
+        <a href="#top" className="tap focus-navy rounded-md" aria-label="Kerasma Studio, back to top">
+          <Logo className="text-[27px] sm:text-[30px]" />
+        </a>
+        <ul className="hidden items-center gap-1 lg:flex">
+          {NAV.map((n) => (
+            <li key={n.href}>
+              <a href={n.href} className="focus-navy rounded-full px-3.5 py-2 text-[15px] font-medium text-navy transition-colors hover:bg-navy/5">
+                {n.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="flex items-center gap-2">
+          <a href="#request" className="btn btn-primary btn-sm hidden sm:inline-flex">
+            {CTA} <span className="arrow" aria-hidden="true">↗</span>
+          </a>
+          <button
+            ref={menuBtn}
+            type="button"
+            className="focus-navy inline-flex h-11 w-11 items-center justify-center rounded-full text-navy hover:bg-navy/5 lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile menu */}
+      <div
+        id="mobile-menu"
+        ref={panel}
+        className={`on-dark fixed inset-x-0 bottom-0 top-[var(--nav-h)] flex flex-col bg-navy px-6 pb-8 pt-6 text-cream transition-[opacity,transform] duration-500 lg:hidden ${open ? 'opacity-100' : 'pointer-events-none -translate-y-3 opacity-0'}`}
+        style={{ transitionTimingFunction: 'var(--ease-out-soft)' }}
+        inert={!open}
+        aria-label="Menu"
+      >
+        <ul className="flex flex-col">
+          {NAV.map((n, i) => (
+            <li key={n.href} className="border-b border-cream/10">
+              <a
+                href={n.href}
+                onClick={close}
+                className="flex items-baseline justify-between py-4 font-display text-[30px] font-extrabold tracking-[-0.03em]"
+              >
+                {n.label}
+                <span className="text-[13px] font-medium tracking-normal text-powder">0{i + 1}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href="#request" onClick={close} className="btn btn-primary mt-8 w-full">
+          {CTA} <span className="arrow" aria-hidden="true">↗</span>
+        </a>
+        <div className="mt-auto pt-8 text-[15px] text-powder">
+          <Slogan className="font-display text-[22px] font-extrabold text-cream" />
+          <p className="mt-3">{CONTACT_EMAIL}</p>
+          <p>{INSTAGRAM_HANDLE}</p>
+        </div>
+      </div>
+    </header>
+  )
+}

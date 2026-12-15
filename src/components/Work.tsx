@@ -1,0 +1,153 @@
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, X } from 'lucide-react'
+import { WORK, type ConceptId } from '../content'
+import { useReveal } from '../hooks/useReveal'
+import { Button } from './Button'
+import { BrowserFrame, PhoneFrame } from './Frames'
+import { MOCKS } from './mock/Mocks'
+
+type Concept = (typeof WORK.concepts)[number]
+
+function ConceptRow({ c, flip, onOpen }: { c: Concept; flip: boolean; onOpen: (id: ConceptId) => void }) {
+  const ref = useReveal<HTMLElement>({ threshold: 0.15 })
+  const { Desktop, Mobile, url } = MOCKS[c.id]
+  const dark = c.id === 'nyxta'
+  return (
+    <article ref={ref} className="rv group grid items-center gap-10 lg:grid-cols-12 lg:gap-14" aria-labelledby={`c-${c.id}`}>
+      <div className={`relative lg:col-span-8 ${flip ? 'lg:order-2 lg:col-start-5' : ''}`}>
+        <button
+          type="button"
+          onClick={() => onOpen(c.id)}
+          className="focus-navy rv-i block w-full rounded-[16px] text-left transition-transform duration-700 group-hover:-translate-y-1.5"
+          style={{ transitionTimingFunction: 'var(--ease-out-soft)' }}
+          aria-label={`View the ${c.name} concept`}
+        >
+          <BrowserFrame url={url} dark={dark} className="aspect-[16/10] w-full">
+            <div className="absolute inset-0 transition-transform duration-[1.4s] group-hover:scale-[1.025]" style={{ transitionTimingFunction: 'var(--ease-out-soft)' }} aria-hidden="true">
+              <Desktop />
+            </div>
+          </BrowserFrame>
+        </button>
+        <div
+          className={`rv-i pointer-events-none absolute -bottom-8 w-[21%] max-w-[180px] transition-transform duration-700 group-hover:-translate-y-3 -right-3 sm:right-6`}
+          style={{ transitionTimingFunction: 'var(--ease-out-soft)' }}
+          aria-hidden="true"
+        >
+          <PhoneFrame>
+            <Mobile />
+          </PhoneFrame>
+        </div>
+      </div>
+
+      <div className={`lg:col-span-4 ${flip ? 'lg:order-1 lg:col-start-1' : ''}`}>
+        <div className="rv-i flex items-center gap-3">
+          <span className="font-display text-[15px] font-bold text-navy">{c.n}</span>
+          <span className="h-px w-8 bg-navy/30" aria-hidden="true" />
+          <span className="rounded-full bg-powder/45 px-3 py-1 text-[12.5px] font-bold uppercase tracking-[0.14em] text-navy">Concept</span>
+        </div>
+        <p className="eyebrow rv-i mt-6 text-ink-2">{c.category}</p>
+        <h3 id={`c-${c.id}`} className="rv-i mt-3 text-[clamp(30px,3vw,46px)] font-extrabold text-navy">
+          {c.label}
+        </h3>
+        <p className="rv-i mt-1 text-[15px] font-medium text-ink-2">{c.name} · fictional business</p>
+        <p className="rv-i mt-5 text-[17px] text-ink-2" style={{ maxWidth: '40ch' }}>{c.description}</p>
+        <ul className="rv-i mt-6 flex flex-wrap gap-2" aria-label="Visual direction">
+          {c.direction.map((d) => (
+            <li key={d} className="rounded-full border border-navy/20 px-3 py-1 text-[13.5px] text-navy">{d}</li>
+          ))}
+        </ul>
+        <button type="button" onClick={() => onOpen(c.id)} className="btn btn-ghost btn-sm rv-i mt-8 text-navy">
+          View concept <ArrowUpRight size={17} className="arrow" aria-hidden="true" />
+        </button>
+      </div>
+    </article>
+  )
+}
+
+function ConceptDialog({ id, onClose }: { id: ConceptId | null; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  const c = WORK.concepts.find((x) => x.id === id)
+  useEffect(() => {
+    const d = ref.current
+    if (!d) return
+    if (id && !d.open) {
+      d.showModal()
+      document.documentElement.style.overflow = 'hidden'
+    }
+    if (!id && d.open) d.close()
+    return () => {
+      document.documentElement.style.overflow = ''
+    }
+  }, [id])
+  const m = c ? MOCKS[c.id] : null
+  return (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={(e) => e.target === ref.current && onClose()}
+      className="concept-dialog m-auto w-[min(1240px,calc(100vw-24px))] max-w-none overflow-visible bg-transparent p-0 backdrop:bg-navy/70 backdrop:backdrop-blur-sm"
+      aria-labelledby="dlg-title"
+    >
+      {c && m && (
+        <div className="max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[24px] bg-cream p-5 sm:p-8">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="eyebrow text-ink-2">Concept {c.n} · {c.category}</p>
+              <h3 id="dlg-title" className="mt-2 text-[clamp(26px,3vw,40px)] font-extrabold text-navy">{c.name}</h3>
+            </div>
+            <button type="button" onClick={onClose} className="focus-navy inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy text-cream" aria-label="Close">
+              <X size={20} />
+            </button>
+          </div>
+          <div className="mt-6 grid items-end gap-6 md:grid-cols-[1fr_220px]">
+            <BrowserFrame url={m.url} dark={c.id === 'nyxta'} className="aspect-[16/10] w-full">
+              <div className="absolute inset-0" aria-hidden="true"><m.Desktop eager /></div>
+            </BrowserFrame>
+            <div className="mx-auto w-[46%] max-w-[220px] md:w-full">
+              <PhoneFrame>
+                <m.Mobile eager />
+              </PhoneFrame>
+            </div>
+          </div>
+          <div className="mt-8 grid grid-cols-1 gap-6 border-t border-navy/15 pt-6 md:grid-cols-[1fr_auto] md:items-center">
+            <div>
+              <p className="text-[17px] text-ink-2" style={{ maxWidth: '62ch' }}>{c.description}</p>
+              <p className="mt-2 text-[14px] text-ink-2">A demonstration concept for a fictional business. Imagery is AI generated.</p>
+            </div>
+            <Button onClick={onClose}>
+              Want one for your place? <span className="arrow" aria-hidden="true">↗</span>
+            </Button>
+          </div>
+        </div>
+      )}
+    </dialog>
+  )
+}
+
+export function Work() {
+  const head = useReveal<HTMLDivElement>()
+  const [open, setOpen] = useState<ConceptId | null>(null)
+  return (
+    <section id="work" className="relative py-24 sm:py-32 lg:py-40" aria-labelledby="work-title">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[max(24px,4.2vw)]">
+        <div ref={head} className="rv max-w-[980px]">
+          <p className="eyebrow rv-i text-ink-2">Our work · Website concepts</p>
+          <h2 id="work-title" className="rv-i mt-5 text-[clamp(40px,5.4vw,84px)] font-extrabold text-navy">
+            {WORK.title}
+          </h2>
+          <p className="rv-i mt-6 text-[18px] text-ink-2" style={{ maxWidth: '48ch' }}>{WORK.lede}</p>
+        </div>
+        <div className="mt-20 space-y-28 sm:mt-24 sm:space-y-36">
+          {WORK.concepts.map((c, i) => (
+            <ConceptRow key={c.id} c={c} flip={i % 2 === 1} onOpen={setOpen} />
+          ))}
+        </div>
+        <p className="mt-24 flex items-start gap-3 rounded-2xl bg-cream-2 p-5 text-[15px] text-ink-2 sm:items-center">
+          <span className="mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full bg-butter sm:mt-0" aria-hidden="true" />
+          {WORK.note}
+        </p>
+      </div>
+      <ConceptDialog id={open} onClose={() => setOpen(null)} />
+    </section>
+  )
+}
