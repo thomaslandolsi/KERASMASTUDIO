@@ -260,3 +260,22 @@ input.field-input { padding-right: 44px; }
   .live-float, .live-spin, .live-pulse { animation: none !important; }
 }
 
+
+/* Features: annotated phone */
+@layer components {
+  .feat-marker {
+    background: var(--color-butter);
+    box-shadow: 0 0 0 4px var(--color-cream), 0 4px 12px rgb(23 43 69 / 0.18);
+    transition: transform 0.35s var(--ease-out-soft), background-color 0.3s;
+  }
+  .feat-marker.is-on { transform: scale(1.22); }
+  .feat-line { background: rgb(23 43 69 / 0.28); transition: background-color 0.3s, transform 0.9s var(--ease-out-soft) 0.25s; }
+  .feat-callout.is-on .feat-line { background: var(--color-navy); }
+  .feat-callout h3 { transition: color 0.3s; }
+  .rv:not(.in) .feat-line { transform: scaleX(0); }
+  .feat-stage .feat-marker:not(.is-static) { transition: transform 0.35s var(--ease-out-soft), background-color 0.3s, opacity 0.5s; }
+  .feat-stage.rv:not(.in) .feat-marker:not(.is-static) { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv:not(.in) .feat-line { transform: none; }
+}

@@ -135,20 +135,17 @@ export const FOUNDER: { name: string; role: string; text: string; photo?: string
 
 export const FEATURES = {
   title: "Everything your customers need. Nothing they don't.",
-  lede: 'Every project is different. Here is what we can build in, depending on what your place needs.',
-  items: [
-    { icon: 'palette', title: 'Custom visual design', text: 'Made from your place, never a template.' },
-    { icon: 'smartphone', title: 'Responsive mobile experience', text: 'Most of your visitors arrive on a phone.' },
-    { icon: 'menu', title: 'Digital menu', text: 'A real, readable page. Not a PDF to pinch and zoom.' },
-    { icon: 'calendar', title: 'Online reservation integration', text: 'Connected to the booking tool you already use.' },
-    { icon: 'mail', title: 'Contact information', text: 'Call, email or message in one tap.' },
-    { icon: 'map', title: 'Location and maps', text: 'So nobody walks past your door.' },
-    { icon: 'clock', title: 'Opening hours', text: 'Clear, current and easy to find.' },
-    { icon: 'images', title: 'Photo galleries', text: 'Your room, your plates, your people.' },
-    { icon: 'search', title: 'SEO foundations', text: 'Set up so Google understands what you are.' },
-    { icon: 'instagram', title: 'Social media integration', text: 'Your Instagram, working with your site.' },
-    { icon: 'zap', title: 'Fast and accessible', text: 'Quick to load, easy for everyone to use.' },
+  lede: 'What a guest looks for on their phone, found in seconds. Shown here on Lino, one of our fictional concepts.',
+  /** y = vertical position of the matching zone on the phone screen, in % of its height. */
+  callouts: [
+    { n: 1, side: 'left', y: 15, title: 'Custom visual design', text: 'Made from your place, never a template.' },
+    { n: 2, side: 'right', y: 35, title: 'Opening hours', text: 'Clear, current and easy to find.' },
+    { n: 3, side: 'left', y: 50, title: 'Digital menu', text: 'A real, readable page. Not a PDF to pinch and zoom.' },
+    { n: 4, side: 'right', y: 70, title: 'Location and maps', text: 'So nobody walks past your door.' },
+    { n: 5, side: 'left', y: 87, title: 'Online reservations', text: 'Connected to the booking tool you already use.' },
+    { n: 6, side: 'right', y: 87, title: 'Contact in one tap', text: 'Call, email or message without searching.' },
   ],
+  also: ['Photo galleries', 'Instagram integration', 'SEO foundations', 'Fast and accessible', 'Built for every screen'],
   footnote: 'Features are agreed project by project. Not every feature is included in every website.',
 }
 
