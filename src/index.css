@@ -282,3 +282,10 @@ input.field-input { padding-right: 44px; }
 
 /* Two-weight titles (see Mixed.tsx) */
 .t-light { font-weight: 300; letter-spacing: -0.03em; }
+
+/* Concept sites in the dialog: the fictional sites' own links and their scroll areas. */
+.cs-link { cursor: pointer; transition: opacity .2s; }
+.cs-link:hover { opacity: .72; }
+.cs-link:focus-visible { outline: 2px solid var(--color-butter); outline-offset: 2px; border-radius: 4px; }
+.cs-scroll { scrollbar-width: thin; scrollbar-color: rgb(0 0 0 / .28) transparent; scroll-behavior: auto; }
+.cs-scroll:focus-visible { outline: 3px solid var(--color-butter); outline-offset: -3px; }

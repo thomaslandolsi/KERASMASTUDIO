@@ -5,6 +5,7 @@ import { useReveal } from '../hooks/useReveal'
 import { Button } from './Button'
 import { BrowserFrame, PhoneFrame } from './Frames'
 import { MOCKS } from './mock/Mocks'
+import { ConceptSite } from './mock/ConceptSites'
 import { Mixed } from './Mixed'
 
 type Concept = (typeof WORK.concepts)[number]
@@ -115,13 +116,18 @@ function ConceptDialog({ id, onClose }: { id: ConceptId | null; onClose: () => v
               <X size={20} />
             </button>
           </div>
-          <div className="mt-6 grid items-end gap-6 md:grid-cols-[1fr_220px]">
-            <BrowserFrame url={m.url} dark={c.id === 'nyxta'} className="aspect-[16/10] w-full">
-              <div className="absolute inset-0" aria-hidden="true"><m.Desktop eager /></div>
+          <p className="mt-4 flex items-center gap-2 text-[14.5px] text-ink-2">
+            <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-butter" aria-hidden="true" />
+            {WORK.exploreHint}
+          </p>
+          {/* Both versions can be explored. Below md the desktop one would be too small to read: phone only. Stacked until lg. */}
+          <div className="mt-5 grid items-end gap-6 lg:grid-cols-[1fr_240px]">
+            <BrowserFrame url={m.url} dark={c.id === 'nyxta'} className="hidden aspect-[16/10] w-full md:flex">
+              <ConceptSite id={c.id} label={WORK.siteAria(c.name, WORK.desktop)} />
             </BrowserFrame>
-            <div className="mx-auto w-[46%] max-w-[220px] md:w-full">
+            <div className="mx-auto w-[min(300px,78vw,calc((100dvh-230px)*0.46))] md:w-[260px] lg:w-full">
               <PhoneFrame>
-                <m.Mobile eager />
+                <ConceptSite id={c.id} mobile label={WORK.siteAria(c.name, WORK.mobile)} />
               </PhoneFrame>
             </div>
           </div>

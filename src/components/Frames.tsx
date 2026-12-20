@@ -33,7 +33,7 @@ export const PhoneFrame = forwardRef<HTMLDivElement, { children: React.ReactNode
   function PhoneFrame({ children, className = '', style }, ref) {
     return (
       <div ref={ref} className={`relative ${className}`} style={{ aspectRatio: '9 / 19.5', borderRadius: '15% / 7%', background: '#0f1a28', padding: '3.2%', boxShadow: 'var(--shadow-float)', ...style }}>
-        <div className="relative h-full w-full overflow-hidden" style={{ borderRadius: '12% / 5.6%', containerType: 'inline-size' }}>
+        <div className="relative h-full w-full overflow-hidden" style={{ borderRadius: '12% / 5.6%', clipPath: 'inset(0 round 12% / 5.6%)', containerType: 'inline-size' }}>
           {children}
           <span aria-hidden="true" className="absolute left-1/2 top-[1.4%] h-[3.2%] w-[30%] -translate-x-1/2 rounded-full" style={{ background: '#0f1a28' }} />
         </div>

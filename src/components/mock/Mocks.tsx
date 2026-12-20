@@ -16,9 +16,23 @@ type MockProps = {
   /** Optional element (the scrubbed video) layered over the hero image. */
   media?: React.ReactNode
   eager?: boolean
+  /** Inside the concept dialog: makes the site's own links jump to its sections. */
+  onNav?: (to: string) => void
+  /** Inside the concept dialog: opens the phone's menu. */
+  onMenu?: () => void
 }
 
-const Img = ({ src, alt, eager, className = '', style, sizes = '(max-width: 900px) 100vw, 60vw' }: { src: string; alt: string; eager?: boolean; className?: string; style?: React.CSSProperties; sizes?: string }) => (
+/** A link of the fictional site: a real button when the site can be explored, plain text in previews. */
+export function L({ to, onNav, style, children, label }: { to: string; onNav?: (to: string) => void; style?: React.CSSProperties; children: React.ReactNode; label?: string }) {
+  if (!onNav) return <span style={style}>{children}</span>
+  return (
+    <button type="button" className="cs-link" aria-label={label} onClick={() => onNav(to)} style={style}>
+      {children}
+    </button>
+  )
+}
+
+export const Img = ({ src, alt, eager, className = '', style, sizes = '(max-width: 900px) 100vw, 60vw' }: { src: string; alt: string; eager?: boolean; className?: string; style?: React.CSSProperties; sizes?: string }) => (
   <img
     src={asset(src)}
     srcSet={`${asset(src.replace('.jpg', '-960.jpg'))} 960w, ${asset(src)} 1920w`}
@@ -31,9 +45,25 @@ const Img = ({ src, alt, eager, className = '', style, sizes = '(max-width: 900p
   />
 )
 
+/** Two-line menu icon of the phone versions: a button when the site can be explored. */
+export function Burger({ color, onMenu }: { color: string; onMenu?: () => void }) {
+  const lines = (
+    <span className="flex flex-col" style={{ gap: '1.4cqw' }}>
+      <span style={{ width: '6cqw', height: 2, background: color }} />
+      <span style={{ width: '6cqw', height: 2, background: color }} />
+    </span>
+  )
+  if (!onMenu) return lines
+  return (
+    <button type="button" className="cs-link" onClick={onMenu} aria-label="Open the site menu" style={{ padding: '2cqw', margin: '-2cqw' }}>
+      {lines}
+    </button>
+  )
+}
+
 /* ───────────────────────────── Lino Coffee House ───────────────────────────── */
 
-export function LinoDesktop({ name = 'lino', media, eager, hideChip, heroImg = 'lino-hero.jpg' }: MockProps & { hideChip?: boolean; heroImg?: string }) {
+export function LinoDesktop({ name = 'lino', media, eager, hideChip, heroImg = 'lino-hero.jpg', onNav }: MockProps & { hideChip?: boolean; heroImg?: string }) {
   return (
     <div className="relative h-full w-full overflow-hidden" style={{ background: '#F3EDE2', color: '#2E2119', fontFamily: '"DM Sans Variable", sans-serif' }}>
       <div className="absolute inset-y-0 left-0" style={{ width: '118%' }}>
@@ -48,8 +78,8 @@ export function LinoDesktop({ name = 'lino', media, eager, hideChip, heroImg = '
           <span style={{ fontSize: '.78cqw', letterSpacing: '.28em', textTransform: 'uppercase', opacity: 0.85 }}>coffee house</span>
         </div>
         <div className="flex items-center" style={{ gap: '2.6cqw', fontSize: '1.05cqw' }}>
-          <span>Menu</span><span>Visit</span><span>Story</span><span>Gift cards</span>
-          <span style={{ background: '#F7F1E6', color: '#2E2119', borderRadius: 99, padding: '.75cqw 1.5cqw', fontWeight: 600 }}>Order ahead</span>
+          <L to="menu" onNav={onNav}>Menu</L><L to="visit" onNav={onNav}>Visit</L><L to="story" onNav={onNav}>Story</L><L to="gift" onNav={onNav}>Gift cards</L>
+          <L to="menu" onNav={onNav} style={{ background: '#F7F1E6', color: '#2E2119', borderRadius: 99, padding: '.75cqw 1.5cqw', fontWeight: 600 }}>Order ahead</L>
         </div>
       </div>
       {/* hero copy */}
@@ -62,8 +92,8 @@ export function LinoDesktop({ name = 'lino', media, eager, hideChip, heroImg = '
           Single origin beans, fresh pastries and a quiet table by the window. Open every day from 7:30.
         </p>
         <div className="flex" style={{ gap: '1cqw', marginTop: '2.2cqw', fontSize: '1.05cqw', fontWeight: 600 }}>
-          <span style={{ background: '#C98B4E', color: '#FFF8EE', borderRadius: 99, padding: '.95cqw 1.9cqw' }}>See the menu</span>
-          <span style={{ border: '1px solid rgba(247,241,230,.7)', borderRadius: 99, padding: '.95cqw 1.9cqw' }}>Find us</span>
+          <L to="menu" onNav={onNav} style={{ background: '#C98B4E', color: '#FFF8EE', borderRadius: 99, padding: '.95cqw 1.9cqw' }}>See the menu</L>
+          <L to="visit" onNav={onNav} style={{ border: '1px solid rgba(247,241,230,.7)', borderRadius: 99, padding: '.95cqw 1.9cqw' }}>Find us</L>
         </div>
       </div>
       {/* hours chip */}
@@ -77,7 +107,7 @@ export function LinoDesktop({ name = 'lino', media, eager, hideChip, heroImg = '
   )
 }
 
-export function LinoMobile({ name = 'lino', eager }: MockProps) {
+export function LinoMobile({ name = 'lino', eager, onNav, onMenu }: MockProps) {
   return (
     <div className="relative h-full w-full overflow-hidden" style={{ background: '#F3EDE2', color: '#2E2119', fontFamily: '"DM Sans Variable", sans-serif' }}>
       <div className="relative" style={{ height: '62%' }}>
@@ -85,10 +115,7 @@ export function LinoMobile({ name = 'lino', eager }: MockProps) {
         <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(30,20,14,.5), rgba(30,20,14,0) 30%, rgba(30,20,14,0) 55%, rgba(30,20,14,.65))' }} />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between" style={{ padding: '6cqw', color: '#F7F1E6' }}>
           <span style={{ fontFamily: '"Instrument Serif", serif', fontSize: '9cqw', lineHeight: 1 }}>{name.toLowerCase()}</span>
-          <span className="flex flex-col" style={{ gap: '1.4cqw' }}>
-            <span style={{ width: '6cqw', height: 2, background: '#F7F1E6' }} />
-            <span style={{ width: '6cqw', height: 2, background: '#F7F1E6' }} />
-          </span>
+          <Burger color="#F7F1E6" onMenu={onMenu} />
         </div>
         <div className="absolute inset-x-0 bottom-0" style={{ padding: '6cqw', color: '#F7F1E6' }}>
           <div style={{ fontFamily: '"Instrument Serif", serif', fontSize: '11.5cqw', lineHeight: 0.98 }}>Slow coffee, <em>poured with care.</em></div>
@@ -96,8 +123,8 @@ export function LinoMobile({ name = 'lino', eager }: MockProps) {
       </div>
       <div style={{ padding: '6cqw' }}>
         <div className="flex" style={{ gap: '2.5cqw', fontSize: '3.6cqw', fontWeight: 600 }}>
-          <span style={{ background: '#C98B4E', color: '#FFF8EE', borderRadius: 99, padding: '3cqw 5cqw' }}>See the menu</span>
-          <span style={{ border: '1px solid rgba(46,33,25,.35)', borderRadius: 99, padding: '3cqw 5cqw' }}>Find us</span>
+          <L to="menu" onNav={onNav} style={{ background: '#C98B4E', color: '#FFF8EE', borderRadius: 99, padding: '3cqw 5cqw' }}>See the menu</L>
+          <L to="visit" onNav={onNav} style={{ border: '1px solid rgba(46,33,25,.35)', borderRadius: 99, padding: '3cqw 5cqw' }}>Find us</L>
         </div>
         <div className="flex items-center" style={{ gap: '2.4cqw', marginTop: '6cqw', fontSize: '3.4cqw' }}>
           <span className="rounded-full" style={{ width: '2cqw', height: '2cqw', background: '#7A9A62' }} />
@@ -111,14 +138,14 @@ export function LinoMobile({ name = 'lino', eager }: MockProps) {
 
 /* ───────────────────────────── Alati Kitchen ───────────────────────────── */
 
-export function AlatiDesktop({ name = 'Alati', eager }: MockProps) {
+export function AlatiDesktop({ name = 'Alati', eager, onNav }: MockProps) {
   return (
     <div className="relative grid h-full w-full overflow-hidden" style={{ gridTemplateColumns: '44% 56%', background: '#EEE8DD', color: '#29261F', fontFamily: '"DM Sans Variable", sans-serif' }}>
       <div className="relative flex flex-col" style={{ padding: '2.4cqw 3.2cqw' }}>
         <div className="flex items-center justify-between" style={{ fontSize: '.95cqw' }}>
           <span style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '2.3cqw', fontWeight: 500 }}>{name}</span>
           <span className="flex" style={{ gap: '1.8cqw', letterSpacing: '.12em', textTransform: 'uppercase', fontSize: '.78cqw' }}>
-            <span>Menu</span><span>Wine</span><span>Private dining</span>
+            <L to="menu" onNav={onNav}>Menu</L><L to="wine" onNav={onNav}>Wine</L><L to="private" onNav={onNav}>Private dining</L>
           </span>
         </div>
         <div className="mt-auto" style={{ marginBottom: '4cqw' }}>
@@ -131,8 +158,8 @@ export function AlatiDesktop({ name = 'Alati', eager }: MockProps) {
             Fish from the morning boats, vegetables from the hills, a short list of natural wines.
           </p>
           <div className="flex items-center" style={{ gap: '1.6cqw', marginTop: '2.4cqw', fontSize: '1cqw', fontWeight: 600 }}>
-            <span style={{ background: '#29261F', color: '#EEE8DD', padding: '1cqw 2cqw' }}>Reserve a table</span>
-            <span style={{ borderBottom: '1px solid currentColor', paddingBottom: '.2cqw' }}>View the menu</span>
+            <L to="reserve" onNav={onNav} style={{ background: '#29261F', color: '#EEE8DD', padding: '1cqw 2cqw' }}>Reserve a table</L>
+            <L to="menu" onNav={onNav} style={{ borderBottom: '1px solid currentColor', paddingBottom: '.2cqw' }}>View the menu</L>
           </div>
         </div>
         <div className="flex justify-between" style={{ fontSize: '.82cqw', opacity: 0.7 }}>
@@ -149,12 +176,12 @@ export function AlatiDesktop({ name = 'Alati', eager }: MockProps) {
   )
 }
 
-export function AlatiMobile({ name = 'Alati', eager }: MockProps) {
+export function AlatiMobile({ name = 'Alati', eager, onNav, onMenu }: MockProps) {
   return (
     <div className="relative h-full w-full overflow-hidden" style={{ background: '#EEE8DD', color: '#29261F', fontFamily: '"DM Sans Variable", sans-serif' }}>
       <div className="flex items-center justify-between" style={{ padding: '6cqw' }}>
         <span style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '8cqw', fontWeight: 500 }}>{name}</span>
-        <span style={{ fontSize: '3cqw', letterSpacing: '.2em', textTransform: 'uppercase' }}>Menu</span>
+        {onMenu ? <Burger color="#29261F" onMenu={onMenu} /> : <span style={{ fontSize: '3cqw', letterSpacing: '.2em', textTransform: 'uppercase' }}>Menu</span>}
       </div>
       <div className="relative" style={{ height: '42%', margin: '0 6cqw' }}>
         <Img src="alati-plate.jpg" alt="" eager={eager} sizes="(max-width: 640px) 45vw, 260px" style={{ objectPosition: '70% 50%' }} />
@@ -164,7 +191,7 @@ export function AlatiMobile({ name = 'Alati', eager }: MockProps) {
         <div style={{ fontFamily: '"Cormorant Garamond", serif', fontWeight: 500, fontSize: '10cqw', lineHeight: 0.98, marginTop: '3cqw' }}>
           Seasonal plates <em>from the coast.</em>
         </div>
-        <div style={{ marginTop: '6cqw', background: '#29261F', color: '#EEE8DD', padding: '3.6cqw', textAlign: 'center', fontSize: '3.6cqw', fontWeight: 600 }}>Reserve a table</div>
+        <L to="reserve" onNav={onNav} style={{ display: 'block', width: '100%', marginTop: '6cqw', background: '#29261F', color: '#EEE8DD', padding: '3.6cqw', textAlign: 'center', fontSize: '3.6cqw', fontWeight: 600 }}>Reserve a table</L>
       </div>
     </div>
   )
@@ -172,14 +199,14 @@ export function AlatiMobile({ name = 'Alati', eager }: MockProps) {
 
 /* ───────────────────────────── Nyxta Bar ───────────────────────────── */
 
-export function NyxtaDesktop({ name = 'Nyxta', eager }: MockProps) {
+export function NyxtaDesktop({ name = 'Nyxta', eager, onNav }: MockProps) {
   return (
     <div className="relative h-full w-full overflow-hidden" style={{ background: '#0E1E22', color: '#EDE6E9', fontFamily: '"DM Sans Variable", sans-serif' }}>
       <Img src="nyxta-glass.jpg" alt="Stirred cocktail glowing under a spotlight on a marble bar" eager={eager} />
       <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(10,18,22,.92) 0%, rgba(10,18,22,.55) 45%, rgba(10,18,22,.05) 75%)' }} />
       <div className="absolute inset-x-0 top-0 flex items-center justify-between" style={{ padding: '2.2cqw 3.2cqw', fontSize: '.95cqw', letterSpacing: '.14em', textTransform: 'uppercase' }}>
-        <span className="flex" style={{ gap: '2cqw' }}><span>Drinks</span><span>Events</span><span>Visit</span></span>
-        <span style={{ border: '1px solid #D9A1B7', color: '#D9A1B7', padding: '.8cqw 1.6cqw', borderRadius: 99 }}>Book a table</span>
+        <span className="flex" style={{ gap: '2cqw' }}><L to="drinks" onNav={onNav}>Drinks</L><L to="events" onNav={onNav}>Events</L><L to="visit" onNav={onNav}>Visit</L></span>
+        <L to="book" onNav={onNav} style={{ border: '1px solid #D9A1B7', color: '#D9A1B7', padding: '.8cqw 1.6cqw', borderRadius: 99 }}>Book a table</L>
       </div>
       <div className="absolute" style={{ left: '3.2cqw', bottom: '3cqw', right: '40%' }}>
         <div style={{ fontSize: '.9cqw', letterSpacing: '.32em', textTransform: 'uppercase', color: '#D9A1B7' }}>Cocktails · Wed to Sat · from 19:00</div>
@@ -201,18 +228,19 @@ export function NyxtaDesktop({ name = 'Nyxta', eager }: MockProps) {
   )
 }
 
-export function NyxtaMobile({ name = 'Nyxta', eager }: MockProps) {
+export function NyxtaMobile({ name = 'Nyxta', eager, onNav, onMenu }: MockProps) {
   return (
     <div className="relative h-full w-full overflow-hidden" style={{ background: '#0E1E22', color: '#EDE6E9', fontFamily: '"DM Sans Variable", sans-serif' }}>
       <Img src="nyxta-room.jpg" alt="" eager={eager} sizes="(max-width: 640px) 45vw, 260px" style={{ objectPosition: '40% 50%' }} />
       <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(10,18,22,.55) 0%, rgba(10,18,22,.1) 35%, rgba(10,18,22,.92) 75%)' }} />
       <div className="absolute inset-x-0 top-0 flex items-center justify-between" style={{ padding: '6cqw', fontSize: '3cqw', letterSpacing: '.2em', textTransform: 'uppercase' }}>
-        <span>Drinks</span><span style={{ color: '#D9A1B7' }}>Book</span>
+        {onMenu ? <Burger color="#EDE6E9" onMenu={onMenu} /> : <span>Drinks</span>}
+        <L to="book" onNav={onNav} style={{ color: '#D9A1B7' }}>Book</L>
       </div>
       <div className="absolute inset-x-0 bottom-0" style={{ padding: '6cqw' }}>
         <div style={{ fontSize: '2.8cqw', letterSpacing: '.3em', textTransform: 'uppercase', color: '#D9A1B7' }}>From 19:00</div>
         <div style={{ fontFamily: '"Big Shoulders Display Variable", sans-serif', fontWeight: 800, fontSize: '26cqw', lineHeight: 0.82, textTransform: 'uppercase' }}>{name}</div>
-        <div style={{ marginTop: '5cqw', border: '1px solid #D9A1B7', color: '#D9A1B7', padding: '3.4cqw', textAlign: 'center', fontSize: '3.4cqw', letterSpacing: '.14em', textTransform: 'uppercase', borderRadius: 99 }}>Book a table</div>
+        <L to="book" onNav={onNav} style={{ display: 'block', width: '100%', marginTop: '5cqw', border: '1px solid #D9A1B7', color: '#D9A1B7', padding: '3.4cqw', textAlign: 'center', fontSize: '3.4cqw', letterSpacing: '.14em', textTransform: 'uppercase', borderRadius: 99 }}>Book a table</L>
       </div>
     </div>
   )
