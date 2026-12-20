@@ -95,8 +95,8 @@ export const OFFER = {
     kicker: 'The complete website',
     title: 'Everything your place needs online.',
     from: 'From',
-    amount: '€390',
-    aria: 'From 390 euros',
+    amount: '€349',
+    aria: 'From 349 euros',
     text: 'Professional, mobile-friendly websites designed for cafés, bars and restaurants.',
     note: 'Final pricing depends on your website’s needs and features.',
     lead: 'Want to see what your website could look like?',
@@ -239,7 +239,7 @@ export const FAQ = {
     },
     {
       q: 'How much does a complete website cost?',
-      a: 'Complete websites start from €390. The final price depends on the pages and features your place needs. After the mockup, we send you a clear quote, with no surprises.',
+      a: 'Complete websites start from €349. The final price depends on the pages and features your place needs. After the mockup, we send you a clear quote, with no surprises.',
     },
     {
       q: 'Do you only work with cafés and restaurants?',
