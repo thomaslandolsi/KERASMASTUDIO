@@ -91,6 +91,16 @@ export const OFFER = {
     { n: '04', title: 'A clear next step', text: 'If the concept feels right, we discuss the complete website project together.' },
   ],
   note: 'The mockup is a design of your homepage, not a working website. Building, hosting and the other pages come later, only if you choose to go ahead.',
+  price: {
+    kicker: 'The complete website',
+    title: 'Everything your place needs online.',
+    from: 'From',
+    amount: '€390',
+    aria: 'From 390 euros',
+    text: 'Professional, mobile-friendly websites designed for cafés, bars and restaurants.',
+    note: 'Final pricing depends on your website’s needs and features.',
+    lead: 'Want to see what your website could look like?',
+  },
 }
 
 export type ConceptId = 'lino' | 'alati' | 'nyxta'
@@ -229,7 +239,7 @@ export const FAQ = {
     },
     {
       q: 'How much does a complete website cost?',
-      a: 'It depends on what your place needs. After the mockup, we send you a clear quote based on your requirements, with no surprises.',
+      a: 'Complete websites start from €390. The final price depends on the pages and features your place needs. After the mockup, we send you a clear quote, with no surprises.',
     },
     {
       q: 'Do you only work with cafés and restaurants?',

@@ -7,6 +7,8 @@ import { Button } from './Button'
 export function Offer() {
   const head = useReveal<HTMLDivElement>()
   const list = useReveal<HTMLOListElement>({ threshold: 0.15 })
+  const price = useReveal<HTMLDivElement>({ threshold: 0.2 })
+  const P = OFFER.price
   return (
     <section id="how" className="relative overflow-hidden bg-cream-2 py-24 sm:py-32 lg:py-40" aria-labelledby="offer-title">
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[max(24px,4.2vw)]">
@@ -45,6 +47,27 @@ export function Offer() {
               <span className="mt-[7px] inline-block h-2 w-2 shrink-0 rounded-full bg-butter" aria-hidden="true" />
               {OFFER.note}
             </p>
+          </div>
+        </div>
+
+        {/* Entry price: reassures without turning the page into a price list. */}
+        <div ref={price} className="rv mt-20 grid grid-cols-1 gap-x-10 gap-y-8 border-t-[1.5px] border-navy pt-10 sm:mt-24 sm:pt-12 lg:grid-cols-12" aria-labelledby="price-title">
+          <div className="lg:col-span-5">
+            <p className="eyebrow rv-i text-ink-2">{P.kicker}</p>
+            <h3 id="price-title" className="rv-i mt-4 text-[clamp(26px,2.4vw,36px)] font-extrabold text-navy" style={{ maxWidth: '18ch' }}>{P.title}</h3>
+          </div>
+          <p className="rv-i flex items-baseline gap-3 text-navy lg:col-span-3" aria-label={P.aria}>
+            <span className="text-[17px] font-semibold text-ink-2" aria-hidden="true">{P.from}</span>
+            <span className="font-display text-[clamp(52px,5.4vw,84px)] font-extrabold leading-none tracking-[-0.045em] whitespace-nowrap" aria-hidden="true">
+              {P.amount}
+              <span className="kdot" />
+            </span>
+          </p>
+          <div className="rv-i lg:col-span-4">
+            <p className="text-[17px] text-navy">{P.text}</p>
+            <p className="mt-2 text-[14.5px] text-ink-2">{P.note}</p>
+            <p className="mt-6 text-[16px] font-semibold text-navy">{P.lead}</p>
+            <Button className="mt-4" />
           </div>
         </div>
       </div>
