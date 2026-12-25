@@ -19,6 +19,8 @@ La branche `gh-pages` contient le site compilé (`dist/`). À faire une seule fo
 
 Pour republier après une modification : `npm run build`, puis pousser le contenu de `dist/` sur `gh-pages`.
 
+Le domaine kerasma.studio est relié par le fichier `public/CNAME`, copié dans `dist/` au build. Ne pas le supprimer : sans lui, une publication débranche le domaine.
+
 ## Langues
 
 - Anglais à la racine, grec dans `el/` : deux pages, un seul code. L'attribut `lang` de chaque `index.html` choisit la langue
@@ -43,7 +45,7 @@ S'il manque, le formulaire indique clairement que les demandes en ligne ne sont 
 
 ## À compléter plus tard
 
-- Domaine : l'adresse du site est dans `index.html` et `el/index.html` (repère `SITE URL`), `public/sitemap.xml` et `public/robots.txt`
+- Domaine (kerasma.studio, en place) : pour en changer, modifier `public/CNAME` et l'adresse dans `index.html` et `el/index.html` (repère `SITE URL`), `public/sitemap.xml` et `public/robots.txt`
 - Instagram : `INSTAGRAM_URL` dans `src/content.en.ts` (aucun lien affiché tant qu'il est vide)
 - Présentation du fondateur : `FOUNDER` dans `src/content.en.ts`, à traduire aussi dans `src/content.el.ts` (rien d'affiché tant que c'est `null`)
 
