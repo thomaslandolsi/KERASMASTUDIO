@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://thomaslandolsi.github.io/KERASMASTUDIO/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://thomaslandolsi.github.io/KERASMASTUDIO/" />
-    <xhtml:link rel="alternate" hreflang="el" href="https://thomaslandolsi.github.io/KERASMASTUDIO/el/" />
+    <loc>https://kerasma.studio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kerasma.studio/" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://kerasma.studio/el/" />
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://thomaslandolsi.github.io/KERASMASTUDIO/el/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://thomaslandolsi.github.io/KERASMASTUDIO/" />
-    <xhtml:link rel="alternate" hreflang="el" href="https://thomaslandolsi.github.io/KERASMASTUDIO/el/" />
+    <loc>https://kerasma.studio/el/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kerasma.studio/" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://kerasma.studio/el/" />
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://thomaslandolsi.github.io/KERASMASTUDIO/privacy.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://thomaslandolsi.github.io/KERASMASTUDIO/privacy.html" />
-    <xhtml:link rel="alternate" hreflang="el" href="https://thomaslandolsi.github.io/KERASMASTUDIO/el/privacy.html" />
+    <loc>https://kerasma.studio/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kerasma.studio/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://kerasma.studio/el/privacy.html" />
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://thomaslandolsi.github.io/KERASMASTUDIO/el/privacy.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://thomaslandolsi.github.io/KERASMASTUDIO/privacy.html" />
-    <xhtml:link rel="alternate" hreflang="el" href="https://thomaslandolsi.github.io/KERASMASTUDIO/el/privacy.html" />
+    <loc>https://kerasma.studio/el/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kerasma.studio/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://kerasma.studio/el/privacy.html" />
     <lastmod>2026-12-15</lastmod>
   </url>
 </urlset>
