@@ -3,8 +3,8 @@
 
 export const CONTACT_EMAIL = 'kerasma.studio@gmail.com'
 // Leave empty until the account exists: every Instagram link stays hidden while it is ''.
-export const INSTAGRAM_URL = ''
-export const INSTAGRAM_HANDLE = '@kerasma.studio'
+export const INSTAGRAM_URL: string = 'https://www.instagram.com/kerasmastudio.cy'
+export const INSTAGRAM_HANDLE = '@kerasmastudio.cy'
 // WhatsApp: Thomas's number, international format without + or spaces.
 export const WHATSAPP_NUMBER = '33642249526'
 export const WHATSAPP_DISPLAY = '+33 6 42 24 95 26'
