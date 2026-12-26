@@ -25,7 +25,7 @@ const en: Policy = {
   metaDescription: 'How Kerasma Studio handles the details you share when you request a free website mockup or contact us.',
   intro: 'How Kerasma Studio handles the personal details you share when you request a free mockup or contact us. We collect as little as possible and we never sell it.',
   updatedLabel: 'Last updated:',
-  updated: '15 December 2026',
+  updated: '26 December 2026',
   tocLabel: 'On this page',
   back: 'Back to the website',
   homeAria: 'Kerasma Studio, back to the website',
@@ -43,7 +43,7 @@ const en: Policy = {
       body: [
         {
           ul: [
-            'Mockup requests on this website: the name, type and location of your business, your email address, your website or Instagram if you add it, what makes your place special if you tell us, and the language of the page you used.',
+            'Mockup requests on this website: the name and city of your business, your email address or WhatsApp number, the type of business if you chose one in our “Try it” preview, your website or Instagram and what makes your place special if you add them, and the language of the page you used.',
             'Forms on Facebook or Instagram: the answers you give in our form there, which Meta passes on to us.',
             'Emails and WhatsApp messages: the information you choose to send us.',
             'Technical data: when a page loads, the website host receives your IP address and browser details. The form service receives them too when you send a request.',
@@ -112,7 +112,7 @@ const el: Policy = {
   metaDescription: 'Πώς η Kerasma Studio χειρίζεται τα στοιχεία που μας δίνετε όταν ζητάτε δωρεάν μακέτα ιστοσελίδας ή επικοινωνείτε μαζί μας.',
   intro: 'Πώς η Kerasma Studio χειρίζεται τα προσωπικά στοιχεία που μας δίνετε όταν ζητάτε δωρεάν μακέτα ή επικοινωνείτε μαζί μας. Συλλέγουμε όσο το δυνατόν λιγότερα και δεν τα πουλάμε ποτέ.',
   updatedLabel: 'Τελευταία ενημέρωση:',
-  updated: '15 Δεκεμβρίου 2026',
+  updated: '26 Δεκεμβρίου 2026',
   tocLabel: 'Σε αυτή τη σελίδα',
   back: 'Επιστροφή στην ιστοσελίδα',
   homeAria: 'Kerasma Studio, επιστροφή στην ιστοσελίδα',
@@ -130,7 +130,7 @@ const el: Policy = {
       body: [
         {
           ul: [
-            'Αιτήματα μακέτας σε αυτή την ιστοσελίδα: το όνομα, το είδος και την τοποθεσία της επιχείρησής σας, το email σας, την ιστοσελίδα ή το Instagram σας αν τα προσθέσετε, τι κάνει τον χώρο σας ξεχωριστό αν μας το πείτε, και τη γλώσσα της σελίδας που χρησιμοποιήσατε.',
+            'Αιτήματα μακέτας σε αυτή την ιστοσελίδα: το όνομα και την πόλη της επιχείρησής σας, το email ή τον αριθμό WhatsApp σας, το είδος της επιχείρησης αν το επιλέξατε στη δοκιμή της αρχικής σελίδας, την ιστοσελίδα ή το Instagram σας και τι κάνει τον χώρο σας ξεχωριστό αν τα προσθέσετε, καθώς και τη γλώσσα της σελίδας που χρησιμοποιήσατε.',
             'Φόρμες στο Facebook ή στο Instagram: τις απαντήσεις που δίνετε στη φόρμα μας εκεί, τις οποίες μας διαβιβάζει η Meta.',
             'Email και μηνύματα WhatsApp: τις πληροφορίες που επιλέγετε να μας στείλετε.',
             'Τεχνικά δεδομένα: όταν φορτώνει μια σελίδα, ο πάροχος φιλοξενίας λαμβάνει τη διεύθυνση IP σας και στοιχεία του προγράμματος περιήγησης. Τα λαμβάνει και η υπηρεσία της φόρμας όταν στέλνετε αίτημα.',

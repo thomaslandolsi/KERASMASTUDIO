@@ -57,8 +57,8 @@ export function Nav() {
   useEffect(() => {
     if (!open) return
     document.documentElement.style.overflow = 'hidden'
-    const first = panel.current?.querySelector<HTMLElement>('a,button')
-    first?.focus()
+    // Focus goes to the panel, not its first link: no ring around "Home" when it opens.
+    panel.current?.focus({ preventScroll: true })
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false)
@@ -68,7 +68,7 @@ export function Nav() {
         const f = [...panel.current.querySelectorAll<HTMLElement>('a,button')]
         const a = f[0]
         const z = f[f.length - 1]
-        if (e.shiftKey && document.activeElement === a) {
+        if (e.shiftKey && (document.activeElement === a || document.activeElement === panel.current)) {
           e.preventDefault()
           z.focus()
         } else if (!e.shiftKey && document.activeElement === z) {
@@ -147,6 +147,8 @@ export function Nav() {
       <div
         id="mobile-menu"
         ref={panel}
+        tabIndex={-1}
+        style={{ outline: 'none' }}
         className={`grow-menu on-dark fixed left-3 right-3 top-[calc(var(--nav-h)+8px)] max-h-[calc(100dvh-var(--nav-h)-20px)] overflow-y-auto overscroll-contain rounded-[28px] bg-navy px-6 pb-6 pt-3 text-cream shadow-[0_30px_70px_-20px_rgb(10_18_30/0.6)] sm:left-auto sm:right-6 sm:w-[400px] ${WIDE.hide} ${open ? 'is-open' : ''}`}
         inert={!open}
         role="group"

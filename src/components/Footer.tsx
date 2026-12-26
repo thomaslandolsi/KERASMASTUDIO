@@ -34,7 +34,7 @@ export function Footer() {
             <ul className="mt-5 space-y-2 text-[16px]">
               <li><a href={`mailto:${CONTACT_EMAIL}`} className="text-link tap text-cream">{CONTACT_EMAIL}</a></li>
               <li>
-                <a href={whatsappUrl(FORM.whatsapp.text)} target="_blank" rel="noopener noreferrer" className="text-link tap whitespace-nowrap text-cream">
+                <a href={whatsappUrl(FORM.whatsapp.text('', ''))} target="_blank" rel="noopener noreferrer" className="text-link tap whitespace-nowrap text-cream">
                   {`${FOOTER.whatsapp} ${WHATSAPP_DISPLAY}`}
                 </a>
               </li>

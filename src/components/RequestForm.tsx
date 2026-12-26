@@ -13,6 +13,9 @@ import { Mixed } from './Mixed'
  * the form says so honestly and offers to open the visitor's email app with
  * their answers ready to send. It never shows a success state it has not earned.
  *
+ * Only three answers are required, all on one screen. The optional ones come after
+ * the request has been sent, so nobody is lost while filling them in.
+ *
  * Spam protection: a hidden honeypot field (Formspree's `_gotcha`) and a
  * minimum fill time, both checked before anything is sent.
  */
@@ -24,59 +27,48 @@ if (!ENDPOINT && import.meta.env.DEV) {
   console.info('[Kerasma] Request form not connected: set VITE_FORMSPREE_ID in .env (see .env.example).')
 }
 
-type Fields = {
-  business: string
-  type: string
-  location: string
-  email: string
-  link: string
-  unique: string
-}
+type Fields = { business: string; location: string; contact: string }
 type Errors = Partial<Record<keyof Fields, string>>
 type Status = 'idle' | 'sending' | 'success' | 'error' | 'not-connected'
+type Sent = { business: string; contact: string }
 
-const EMPTY: Fields = { business: '', type: '', location: '', email: '', link: '', unique: '' }
+const EMPTY: Fields = { business: '', location: '', contact: '' }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+/** A phone number in any usual spelling: +357 99 123456, (0033) 6.42..., 99-123456 */
+const isPhone = (v: string) => /^\+?[\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 8
 
 function validate(f: Fields): Errors {
   const e: Errors = {}
   if (f.business.trim().length < 2) e.business = FORM.errors.business
-  if (!f.type) e.type = FORM.errors.type
   if (f.location.trim().length < 2) e.location = FORM.errors.location
-  if (!f.email.trim()) e.email = FORM.errors.emailMissing
-  else if (!EMAIL_RE.test(f.email.trim())) e.email = FORM.errors.emailInvalid
-  const link = f.link.trim()
-  if (link && !/^@[\w.]{2,}$/.test(link) && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(link)) e.link = FORM.errors.link
+  const c = f.contact.trim()
+  if (!c) e.contact = FORM.errors.contactMissing
+  else if (!EMAIL_RE.test(c) && !isPhone(c)) e.contact = FORM.errors.contactInvalid
   return e
 }
 
+/** `email` lets us answer straight from the inbox; a number travels under its own name. */
+const contactField = (c: string) => (EMAIL_RE.test(c) ? 'email' : 'whatsapp')
+
+function post(fields: Record<string, string>) {
+  const data = new FormData()
+  for (const [k, v] of Object.entries(fields)) if (v) data.append(k, v)
+  return fetch(ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+}
+
 const M = FORM.mail
-const typeLabel = (v: string) => FORM.types.find((t) => t.value === v)?.label ?? v
 
 function mailtoHref(f: Fields) {
-  const body = [
-    `${M.business}: ${f.business}`,
-    `${M.type}: ${typeLabel(f.type)}`,
-    `${M.location}: ${f.location}`,
-    `${M.email}: ${f.email}`,
-    f.link && `${M.link}: ${f.link}`,
-    f.unique && `${M.unique}: ${f.unique}`,
-  ]
-    .filter(Boolean)
-    .join('\n')
+  const body = [`${M.business}: ${f.business}`, `${M.location}: ${f.location}`, `${M.contact}: ${f.contact}`].join('\n')
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${M.subject}: ${f.business || M.fallbackName}`)}&body=${encodeURIComponent(body)}`
 }
 
 function Field({
-  id, label, optional, error, hint, valid, children,
-}: { id: string; label: string; optional?: boolean; error?: string; hint?: string; valid?: boolean; children: React.ReactNode }) {
+  id, label, error, valid, children,
+}: { id: string; label: string; error?: string; valid?: boolean; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="flex items-baseline justify-between gap-3 text-[15px] font-semibold text-navy">
-        {label}
-        {optional && <span className="text-[13px] font-normal text-ink-2">{FORM.labels.optional}</span>}
-      </label>
-      {hint && <p id={`${id}-hint`} className="mt-1 text-[14.5px] text-ink-2">{hint}</p>}
+      <label htmlFor={id} className="block text-[15px] font-semibold text-navy">{label}</label>
       <div className="field-wrap relative mt-2">
         {children}
         <span className={`field-ok pointer-events-none absolute right-3.5 top-[17px] inline-flex h-5 w-5 items-center justify-center rounded-full bg-navy text-cream ${valid ? 'is-on' : ''}`} aria-hidden="true">
@@ -89,6 +81,63 @@ function Field({
         </p>
       )}
     </div>
+  )
+}
+
+/** Optional details, offered once the request has been delivered. Sent as a second message. */
+function MoreDetails({ sent }: { sent: Sent }) {
+  const id = useId()
+  const [link, setLink] = useState('')
+  const [special, setSpecial] = useState('')
+  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
+  const doneRef = useRef<HTMLParagraphElement>(null)
+  const empty = !link.trim() && !special.trim()
+
+  useEffect(() => {
+    if (state === 'done') doneRef.current?.focus()
+  }, [state])
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    if (empty || state === 'sending') return
+    setState('sending')
+    try {
+      const res = await post({
+        business: sent.business,
+        [contactField(sent.contact)]: sent.contact,
+        website_or_instagram: link.trim(),
+        what_makes_it_special: special.trim(),
+        _subject: `More details: ${sent.business}`,
+      })
+      setState(res.ok ? 'done' : 'error')
+    } catch {
+      setState('error')
+    }
+  }
+
+  if (state === 'done') {
+    return (
+      <p ref={doneRef} tabIndex={-1} role="status" className="mt-8 border-t border-navy/10 pt-7 text-[17px] font-semibold text-navy outline-none">
+        {FORM.more.done}
+      </p>
+    )
+  }
+  return (
+    <form onSubmit={onSubmit} noValidate className="mt-8 border-t border-navy/10 pt-7">
+      <h4 className="text-[21px] font-bold text-navy">{FORM.more.title}</h4>
+      <div className="mt-5 space-y-5">
+        <Field id={`${id}-link`} label={FORM.more.link}>
+          <input id={`${id}-link`} className="field-input" type="text" inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder={FORM.more.linkPlaceholder} value={link} onChange={(e) => setLink(e.target.value)} />
+        </Field>
+        <Field id={`${id}-special`} label={FORM.more.special}>
+          <textarea id={`${id}-special`} className="field-input" rows={3} placeholder={FORM.more.specialPlaceholder} value={special} onChange={(e) => setSpecial(e.target.value)} />
+        </Field>
+      </div>
+      {state === 'error' && <p role="alert" className="mt-4 text-[14.5px] font-medium text-[#9e3523]">{FORM.more.error}</p>}
+      <button type="submit" className="btn btn-ghost mt-6 text-navy disabled:opacity-45" disabled={empty || state === 'sending'}>
+        {state === 'sending' ? FORM.more.sending : FORM.more.submit}
+      </button>
+    </form>
   )
 }
 
@@ -106,6 +155,9 @@ export function RequestForm() {
   )
   const blur = (k: keyof Fields) => () => setTouched((t) => ({ ...t, [k]: true }))
   const valid = (k: keyof Fields) => !!touched[k] && !all[k] && f[k].trim() !== ''
+  /** Chosen in the "Try it" preview, if the visitor used it. Sent along, never asked. */
+  const [type, setType] = useState('')
+  const [sent, setSent] = useState<Sent | null>(null)
   const [status, setStatus] = useState<Status>('idle')
   const [serverMsg, setServerMsg] = useState('')
   const startedAt = useRef(Date.now())
@@ -117,7 +169,8 @@ export function RequestForm() {
   useEffect(() => {
     const on = (e: Event) => {
       const d = (e as CustomEvent<{ business?: string; type?: string }>).detail
-      setF((cur) => ({ ...cur, business: d.business ?? cur.business, type: d.type ?? cur.type }))
+      if (d.business) setF((cur) => ({ ...cur, business: d.business! }))
+      if (d.type) setType(d.type)
     }
     window.addEventListener('kerasma:prefill', on)
     return () => window.removeEventListener('kerasma:prefill', on)
@@ -127,11 +180,10 @@ export function RequestForm() {
     if (status === 'success' || status === 'error' || status === 'not-connected') statusRef.current?.focus()
   }, [status])
 
-  const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement>) => {
     setF({ ...f, [k]: e.target.value })
   }
-  const describedBy = (k: keyof Fields, hint = false) =>
-    [hint ? `${id(k)}-hint` : '', errors[k] ? `${id(k)}-err` : ''].filter(Boolean).join(' ') || undefined
+  const describedBy = (k: keyof Fields) => (errors[k] ? `${id(k)}-err` : undefined)
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -158,17 +210,18 @@ export function RequestForm() {
     setStatus('sending')
     setServerMsg('')
     try {
-      const data = new FormData()
-      data.append('business', f.business.trim())
-      data.append('business_type', f.type)
-      data.append('location', f.location.trim())
-      data.append('email', f.email.trim())
-      if (f.link.trim()) data.append('website_or_instagram', f.link.trim())
-      if (f.unique.trim()) data.append('what_makes_it_special', f.unique.trim())
-      data.append('language', LANG === 'el' ? 'Greek (EL)' : 'English (EN)')
-      data.append('_subject', `Free mockup request${LANG === 'el' ? ' [EL]' : ''}: ${f.business.trim()}`)
-      const res = await fetch(ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      const contact = f.contact.trim()
+      const business = f.business.trim()
+      const res = await post({
+        business,
+        location: f.location.trim(),
+        [contactField(contact)]: contact,
+        business_type: type,
+        language: LANG === 'el' ? 'Greek (EL)' : 'English (EN)',
+        _subject: `Free mockup request${LANG === 'el' ? ' [EL]' : ''}: ${business}`,
+      })
       if (res.ok) {
+        setSent({ business, contact })
         setStatus('success')
         setF(EMPTY)
         setTried(false)
@@ -185,8 +238,6 @@ export function RequestForm() {
     }
   }
 
-  const errCount = Object.keys(errors).length
-
   return (
     <section id="request" className="relative bg-cream-2 py-24 sm:py-32 lg:py-40" aria-labelledby="request-title">
       <div ref={ref} className="rv mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-[max(24px,4.2vw)]">
@@ -195,27 +246,19 @@ export function RequestForm() {
             <p className="eyebrow rv-i text-ink-2">{FORM.kicker}</p>
             <h2 id="request-title" className="rv-i mt-5 text-[clamp(38px,4.6vw,72px)] font-extrabold text-navy"><Mixed text={FORM.title} light={FORM.titleLight} /></h2>
             <p className="rv-i mt-6 text-[18px] text-ink-2" style={{ maxWidth: '40ch' }}>{FORM.lede}</p>
-            <ol className="rv-i mt-10 space-y-4 text-[16px] text-navy">
-              {FORM.steps.map((t, i) => (
-                <li key={t} className="flex items-center gap-4">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy font-display text-[13px] font-bold text-cream">0{i + 1}</span>
-                  {t}
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
 
         <div className="rv-i lg:col-span-7">
           <div className="relative rounded-[28px] bg-cream p-6 shadow-[var(--shadow-soft)] sm:p-10">
-            {status === 'success' ? (
-              <div ref={statusRef} tabIndex={-1} role="status" className="py-10 text-center outline-none">
-                <CheckCircle2 size={52} className="mx-auto text-navy" strokeWidth={1.8} aria-hidden="true" />
-                <h3 className="mt-6 text-[clamp(26px,2.6vw,36px)] font-extrabold text-navy">{FORM.success.title}</h3>
-                <p className="mx-auto mt-4 text-[17px] text-ink-2" style={{ maxWidth: '40ch' }}>{FORM.success.body}</p>
-                <button type="button" onClick={() => { setStatus('idle'); startedAt.current = Date.now() }} className="btn btn-ghost btn-sm mt-8 text-navy">
-                  {FORM.sendAnother}
-                </button>
+            {status === 'success' && sent ? (
+              <div>
+                <div ref={statusRef} tabIndex={-1} role="status" className="scroll-mt-[calc(var(--nav-h)+48px)] outline-none">
+                  <CheckCircle2 size={44} className="text-navy" strokeWidth={1.8} aria-hidden="true" />
+                  <h3 className="mt-5 text-[clamp(26px,2.6vw,36px)] font-extrabold text-navy">{FORM.success.title}</h3>
+                  <p className="mt-3 text-[17px] text-ink-2">{FORM.success.body}</p>
+                </div>
+                <MoreDetails sent={sent} />
               </div>
             ) : (
               <form ref={formRef} onSubmit={onSubmit} noValidate aria-describedby={!ENDPOINT ? id('notice') : undefined}>
@@ -228,61 +271,18 @@ export function RequestForm() {
                   </p>
                 )}
 
-                {tried && errCount > 0 && (
-                  <p role="alert" className="mb-6 rounded-2xl bg-[#f6e3dd] p-4 text-[14.5px] font-medium text-[#7d2a1c]">
-                    {FORM.errors.count(errCount)}
-                  </p>
-                )}
-
-                <Field id={id('business')} label={FORM.labels.business} error={errors.business} valid={valid('business')}>
-                  <input id={id('business')} data-field="business" className="field-input" type="text" autoComplete="organization" placeholder={FORM.placeholders.business} value={f.business} onChange={set('business')} onBlur={blur('business')} aria-invalid={!!errors.business} aria-describedby={describedBy('business')} required />
-                </Field>
-
-                <fieldset className="mt-6" aria-describedby={errors.type ? `${id('type')}-err` : undefined}>
-                  <legend className="text-[15px] font-semibold text-navy">{FORM.labels.type}</legend>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {FORM.types.map((t, i) => (
-                      <label key={t.value} className="chip-radio relative">
-                        <input
-                          type="radio"
-                          name="business_type"
-                          value={t.value}
-                          checked={f.type === t.value}
-                          onChange={() => { setF({ ...f, type: t.value }); setTouched((x) => ({ ...x, type: true })) }}
-                          data-field={i === 0 ? 'type' : undefined}
-                          aria-invalid={!!errors.type}
-                          required
-                        />
-                        <span>{t.label}</span>
-                      </label>
-                    ))}
-                  </div>
-                  {errors.type && (
-                    <p id={`${id('type')}-err`} className="mt-2 flex items-start gap-1.5 text-[14px] font-medium text-[#9e3523]">
-                      <AlertCircle size={16} className="mt-[3px] shrink-0" aria-hidden="true" /> {errors.type}
-                    </p>
-                  )}
-                </fieldset>
-
-                <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+                  <Field id={id('business')} label={FORM.labels.business} error={errors.business} valid={valid('business')}>
+                    <input id={id('business')} data-field="business" className="field-input" type="text" autoComplete="organization" enterKeyHint="next" placeholder={FORM.placeholders.business} value={f.business} onChange={set('business')} onBlur={blur('business')} aria-invalid={!!errors.business} aria-describedby={describedBy('business')} required />
+                  </Field>
                   <Field id={id('location')} label={FORM.labels.location} error={errors.location} valid={valid('location')}>
-                    <input id={id('location')} data-field="location" className="field-input" type="text" autoComplete="address-level2" placeholder={FORM.placeholders.location} value={f.location} onChange={set('location')} onBlur={blur('location')} aria-invalid={!!errors.location} aria-describedby={describedBy('location')} required />
+                    <input id={id('location')} data-field="location" className="field-input" type="text" autoComplete="address-level2" enterKeyHint="next" placeholder={FORM.placeholders.location} value={f.location} onChange={set('location')} onBlur={blur('location')} aria-invalid={!!errors.location} aria-describedby={describedBy('location')} required />
                   </Field>
-                  <Field id={id('email')} label={FORM.labels.email} error={errors.email} valid={valid('email')}>
-                    <input id={id('email')} data-field="email" className="field-input" type="email" inputMode="email" autoComplete="email" placeholder={FORM.placeholders.email} value={f.email} onChange={set('email')} onBlur={blur('email')} aria-invalid={!!errors.email} aria-describedby={describedBy('email')} required />
-                  </Field>
-                </div>
-
-                <div className="mt-6">
-                  <Field id={id('link')} label={FORM.labels.link} optional error={errors.link} valid={valid('link')}>
-                    <input id={id('link')} data-field="link" className="field-input" type="text" inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder={FORM.placeholders.link} value={f.link} onChange={set('link')} onBlur={blur('link')} aria-invalid={!!errors.link} aria-describedby={describedBy('link')} />
-                  </Field>
-                </div>
-
-                <div className="mt-6">
-                  <Field id={id('unique')} label={FORM.labels.unique} optional hint={FORM.labels.uniqueHint}>
-                    <textarea id={id('unique')} data-field="unique" className="field-input" rows={4} value={f.unique} onChange={set('unique')} aria-describedby={describedBy('unique', true)} />
-                  </Field>
+                  <div className="sm:col-span-2">
+                    <Field id={id('contact')} label={FORM.labels.contact} error={errors.contact} valid={valid('contact')}>
+                      <input id={id('contact')} data-field="contact" className="field-input" type="text" inputMode="email" autoComplete="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" placeholder={FORM.placeholders.contact} value={f.contact} onChange={set('contact')} onBlur={blur('contact')} aria-invalid={!!errors.contact} aria-describedby={describedBy('contact')} required />
+                    </Field>
+                  </div>
                 </div>
 
                 {/* Honeypot: invisible to people, tempting to bots. */}
@@ -308,8 +308,8 @@ export function RequestForm() {
                   </div>
                 )}
 
-                <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                  <button type="submit" className="btn btn-primary w-full sm:w-auto" disabled={status === 'sending'} aria-disabled={status === 'sending'}>
+                <div className="mt-7">
+                  <button type="submit" className="btn btn-primary w-full" disabled={status === 'sending'} aria-disabled={status === 'sending'}>
                     {status === 'sending' ? (
                       <>
                         <Loader2 size={18} className="animate-spin" aria-hidden="true" /> {FORM.sending}
@@ -320,7 +320,7 @@ export function RequestForm() {
                       </>
                     )}
                   </button>
-                  <p className="flex items-start gap-2 text-[14.5px] text-ink-2 sm:max-w-[34ch]">
+                  <p className="mt-4 flex items-start gap-2 text-[14.5px] text-ink-2">
                     <Lock size={15} className="mt-[3px] shrink-0" aria-hidden="true" />
                     <span>
                       {FORM.privacy}{' '}
@@ -330,7 +330,7 @@ export function RequestForm() {
                 </div>
                 <p className="mt-6 border-t border-navy/10 pt-5 text-[15.5px] text-ink-2">
                   {FORM.whatsapp.lead}{' '}
-                  <a href={whatsappUrl(FORM.whatsapp.text)} target="_blank" rel="noopener noreferrer" className="text-link font-semibold text-navy">
+                  <a href={whatsappUrl(FORM.whatsapp.text(f.business.trim(), f.location.trim()))} target="_blank" rel="noopener noreferrer" className="text-link font-semibold text-navy">
                     {FORM.whatsapp.link} <span aria-hidden="true">↗</span>
                   </a>
                 </p>
