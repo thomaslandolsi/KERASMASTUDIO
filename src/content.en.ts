@@ -27,8 +27,8 @@ export const UI = {
 
 export const NAV = [
   { label: 'Home', href: '#top' },
-  { label: 'How it works', href: '#how' },
   { label: 'Our work', href: '#work' },
+  { label: 'How it works', href: '#how' },
   { label: 'About', href: '#about' },
   { label: 'FAQ', href: '#faq' },
 ]
@@ -66,24 +66,14 @@ export const PROOF = {
   ],
 }
 
+/** The interactive preview: the visitor puts their own name into a mockup. */
 export const BIG_IDEA = {
-  kicker: 'The big idea',
-  benefitsAria: 'What seeing it first gives you',
   tryTypes: [
     { id: 'lino', label: 'Café', form: 'Café' },
     { id: 'alati', label: 'Restaurant', form: 'Restaurant' },
     { id: 'nyxta', label: 'Bar', form: 'Bar' },
   ] as { id: ConceptId; label: string; form: string }[],
   tryShowing: (type: string, name: string) => `Showing a ${type.toLowerCase()} concept with the name ${name}.`,
-  title: "Don't imagine your website. See it.",
-  lede: "Choosing a website shouldn't be a guessing game. We design your homepage first, so you can see it before you decide anything.",
-  benefits: [
-    { title: 'Designed for your actual business.', text: 'Built around your place, not a template with your logo dropped in.' },
-    { title: 'Inspired by your atmosphere.', text: 'Colors, type and mood taken from your place and its identity.' },
-    { title: 'Shown on desktop and mobile.', text: "On a laptop, and on the phone in your customer's hand." },
-    { title: 'No payment for the mockup.', text: 'The first concept costs you nothing.' },
-    { title: 'No obligation to continue.', text: 'Like it? We talk. Not for you? You simply say no.' },
-  ],
   tryKicker: 'Try it',
   tryTitle: 'Type your name. Watch it appear.',
   tryHint: 'A tiny taste of the real thing. Your actual mockup is built around your place, your photos and your menu.',
@@ -97,23 +87,19 @@ export const OFFER = {
   kicker: 'How it works',
   title: 'Your future website. Before you spend a cent.',
   titleLight: 'Your future website.',
-  lede: 'You tell us about your place. Here is exactly what you get back.',
   items: [
-    { n: '01', title: 'Personalized concept', text: 'A visual direction inspired by your business, its atmosphere and its identity.' },
-    { n: '02', title: 'Desktop and mobile preview', text: 'See how your website could look across different screen sizes.' },
-    { n: '03', title: 'No commitment', text: 'Explore the concept before deciding whether to move forward.' },
-    { n: '04', title: 'A clear next step', text: 'If the concept feels right, we discuss the complete website project together.' },
+    { n: '01', title: 'Tell us about your place.', text: 'Its name, its city and how to reach you. That is enough to start.' },
+    { n: '02', title: 'We design your homepage.', text: 'Inspired by your place, on desktop and mobile, within 48 hours.' },
+    { n: '03', title: 'You decide.', text: 'Like it? We talk about the complete website. Not for you? You simply say no.' },
   ],
   note: 'The mockup is a design of your homepage, not a working website. Building, hosting and the other pages come later, only if you choose to go ahead.',
   price: {
-    kicker: 'The complete website',
-    title: 'Everything your place needs online.',
+    title: 'The complete website.',
     from: 'From',
     amount: '€349',
     aria: 'From 349 euros',
     text: 'Professional, mobile-friendly websites designed for cafés, bars and restaurants.',
     note: 'Final pricing depends on your website’s needs and features.',
-    lead: 'Want to see what your website could look like?',
   },
 }
 
@@ -125,8 +111,6 @@ export const WORK = {
   kicker: 'Our work · Website concepts',
   chip: 'Concept',
   fictional: 'fictional business',
-  typeLabel: 'Type',
-  directionAria: 'Visual direction',
   viewAria: (name: string) => `View the ${name} concept`,
   viewButton: 'View concept',
   close: 'Close',
@@ -137,61 +121,36 @@ export const WORK = {
   mobile: 'mobile',
   dialogCta: 'Want one for your place?',
   closing: 'Your place has its own personality too.',
-  lede: 'Every hospitality business has its own atmosphere. Its website should reflect it.',
-  note: 'These are demonstration concepts for fictional businesses, designed to show our range. No real clients, no invented results.',
+  note: 'Three concepts for fictional businesses, designed to show our range.',
+  /** The café comes last: the hero above already shows it. */
   concepts: [
     {
-      id: 'lino' as ConceptId,
-      n: '01',
-      label: 'The Coffee House',
-      category: 'Specialty Coffee',
-      name: 'Lino Coffee House',
-      description: 'Morning light, warm oak and slow pours. A calm, minimal site that puts the coffee first and the opening hours one tap away.',
-      direction: ['Cream backgrounds', 'Warm wood', 'Minimal typography', 'Natural daylight'],
-      mood: 'Warm & minimal',
-      backdrop: '#E6D7BE',
-      palette: ['#F3EDE2', '#C98B4E', '#2E2119'],
-      typeface: 'Instrument Serif',
-    },
-    {
       id: 'alati' as ConceptId,
-      n: '02',
+      n: '01',
       label: 'The Restaurant',
       category: 'Modern Restaurant',
       name: 'Alati Kitchen',
       description: 'An editorial layout built like a magazine spread. Refined plates, a seasonal menu that reads well on a phone, and reservations always in reach.',
-      direction: ['Elegant composition', 'Editorial typography', 'Refined food photography', 'Sophisticated atmosphere'],
-      mood: 'Elegant & editorial',
       backdrop: '#CBCDB6',
-      palette: ['#EEE8DD', '#7A9A62', '#29261F'],
-      typeface: 'Cormorant Garamond',
     },
     {
       id: 'nyxta' as ConceptId,
-      n: '03',
+      n: '02',
       label: 'The Cocktail Bar',
       category: 'Cocktail Bar',
       name: 'Nyxta Bar',
       description: 'Low light, bold type and a drinks list that feels like the room. Built for the people deciding where tonight starts.',
-      direction: ['Atmospheric photography', 'Dark visual identity', 'Strong typography', 'Contemporary nightlife'],
-      mood: 'Dark & atmospheric',
       backdrop: '#14282D',
-      palette: ['#0E1E22', '#D9A1B7', '#EDE6E9'],
-      typeface: 'Big Shoulders Display',
     },
-  ],
-}
-
-export const DIFFERENT = {
-  kicker: 'About Kerasma',
-  title: 'More than just another website.',
-  titleLight: 'More than just',
-  lede: 'Kerasma is an independent design studio dedicated to cafés, bars and restaurants. We believe every place has its own personality, and its website should reflect it.',
-  focus: 'Hospitality is not one client type among many for us. It is the whole job.',
-  based: 'Independent studio · Based in Nicosia, Cyprus',
-  items: [
-    { n: '01', title: 'A design made for your place.', text: 'Your website should feel like an extension of your physical business.' },
-    { n: '02', title: 'Designed for real customers.', text: 'Make it easy for visitors to discover your menu, location, opening hours and reservation options.' },
+    {
+      id: 'lino' as ConceptId,
+      n: '03',
+      label: 'The Coffee House',
+      category: 'Specialty Coffee',
+      name: 'Lino Coffee House',
+      description: 'Morning light, warm oak and slow pours. A calm, minimal site that puts the coffee first and the opening hours one tap away.',
+      backdrop: '#E6D7BE',
+    },
   ],
 }
 
@@ -222,11 +181,12 @@ export const FEATURES = {
   footnote: 'Features are agreed project by project. Not every feature is included in every website.',
 }
 
-export const STATEMENT = {
+/** About Kerasma, next to the one full photograph outside the portfolio. */
+export const ABOUT = {
+  kicker: 'About Kerasma',
   title: 'Good places deserve to be found.',
-  kicker: 'Kerasma Studio',
   alt: 'A small café with its door open onto a stone lane, chairs and tables outside',
-  body: 'Behind every great café, bar or restaurant is an experience worth discovering. We help bring that experience online.',
+  body: 'Kerasma is an independent design studio in Nicosia, dedicated to cafés, bars and restaurants. Every place has its own personality. Its website should reflect it.',
 }
 
 export const FAQ = {
@@ -240,32 +200,12 @@ export const FAQ = {
       a: 'A personalized design of your homepage: the look, the layout and the feel of your future website, shown on desktop and mobile. It is a visual concept, not a working website. Building, hosting and the other pages come later, only if you decide to go ahead.',
     },
     {
-      q: 'Is there really no obligation?',
-      a: 'Yes. The mockup costs nothing and you do not need to buy anything to receive it. If it is not for you, you simply say no.',
-    },
-    {
-      q: 'How long does it take?',
-      a: 'We send you your mockup within 48 hours of receiving your request.',
-    },
-    {
-      q: 'What happens if I like the design?',
-      a: 'We talk about the complete website: the pages and features your place needs, the timing and the price. You decide only once everything is clear.',
-    },
-    {
       q: 'How much does a complete website cost?',
       a: 'Complete websites start from €349. The final price depends on the pages and features your place needs. After the mockup, we send you a clear quote, with no surprises.',
     },
     {
-      q: 'Do you only work with cafés and restaurants?',
-      a: 'Hospitality is our specialization: cafés, coffee shops, restaurants and bars. If your business is close to that world, ask us. If we are not the right fit, we will tell you honestly.',
-    },
-    {
       q: 'Can you redesign an existing website?',
       a: 'Yes. Share your current website with your request and your mockup will show a new direction for it.',
-    },
-    {
-      q: 'Do you work with businesses outside Cyprus?',
-      a: 'We are based in Nicosia, Cyprus. If your business is somewhere else, send your request anyway and we will tell you whether we can take it on.',
     },
     {
       q: 'Can the website reflect my existing brand?',

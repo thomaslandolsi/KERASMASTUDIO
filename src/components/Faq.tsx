@@ -8,7 +8,7 @@ export function Faq() {
   const ref = useReveal<HTMLDivElement>({ threshold: 0.08 })
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <section id="faq" className="relative py-24 sm:py-32 lg:py-40" aria-labelledby="faq-title">
+    <section id="faq" className="relative py-20 sm:py-28 lg:py-32" aria-labelledby="faq-title">
       <div ref={ref} className="rv mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-[max(24px,4.2vw)]">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-[calc(var(--nav-h)+48px)]">

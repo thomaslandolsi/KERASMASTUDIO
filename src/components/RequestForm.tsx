@@ -239,7 +239,7 @@ export function RequestForm() {
   }
 
   return (
-    <section id="request" className="relative bg-cream-2 py-24 sm:py-32 lg:py-40" aria-labelledby="request-title">
+    <section id="request" className="relative bg-cream-2 py-20 sm:py-28 lg:py-32" aria-labelledby="request-title">
       <div ref={ref} className="rv mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-[max(24px,4.2vw)]">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--nav-h)+48px)]">

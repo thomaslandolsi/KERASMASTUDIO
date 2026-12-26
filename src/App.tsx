@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
+import { About } from './components/About'
 import { BigIdea } from './components/BigIdea'
-import { Different } from './components/Different'
 import { Faq } from './components/Faq'
 import { Features } from './components/Features'
 import { Footer } from './components/Footer'
@@ -9,7 +9,6 @@ import { Nav } from './components/Nav'
 import { Offer } from './components/Offer'
 import { Proof } from './components/Proof'
 import { RequestForm } from './components/RequestForm'
-import { Statement } from './components/Statement'
 import { Work } from './components/Work'
 import { usePauseWhenHidden } from './hooks/useMedia'
 import { UI } from './content'
@@ -41,13 +40,12 @@ export default function App() {
       <Nav />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
+        <Work />
         <Proof />
         <BigIdea />
         <Offer />
-        <Work />
-        <Different />
         <Features />
-        <Statement />
+        <About />
         <Faq />
         <RequestForm />
       </main>

@@ -1,8 +1,6 @@
 import { useId, useState } from 'react'
-import { Check } from 'lucide-react'
 import { BIG_IDEA, type ConceptId } from '../content'
 import { Button } from './Button'
-import { Mixed } from './Mixed'
 import { SlidingPill } from './SlidingPill'
 import { useReveal } from '../hooks/useReveal'
 import { BrowserFrame, PhoneFrame } from './Frames'
@@ -17,8 +15,6 @@ export function prefillRequest(detail: { business?: string; type?: string }) {
 }
 
 export function BigIdea() {
-  const head = useReveal<HTMLDivElement>()
-  const pts = useReveal<HTMLUListElement>()
   const tryRef = useReveal<HTMLDivElement>({ threshold: 0.12 })
   const [name, setName] = useState('')
   const [type, setType] = useState<ConceptId>('lino')
@@ -27,44 +23,14 @@ export function BigIdea() {
   const current = TYPES.find((t) => t.id === type)!
 
   return (
-    <section id="idea" className="relative py-24 sm:py-32 lg:py-40" aria-labelledby="idea-title">
+    <section id="idea" className="relative py-20 sm:py-28 lg:py-32" aria-labelledby="idea-title">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[max(24px,4.2vw)]">
-        <div ref={head} className="rv grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="eyebrow rv-i text-ink-2">{BIG_IDEA.kicker}</p>
-            <h2 id="idea-title" className="rv-i mt-5 text-[clamp(40px,5.6vw,88px)] font-extrabold text-navy">
-              <Mixed text={BIG_IDEA.title} dots />
-            </h2>
-          </div>
-          <p className="rv-i text-[18px] leading-relaxed text-ink-2 lg:col-span-4 lg:col-start-9 lg:pb-3" style={{ maxWidth: '42ch' }}>
-            {BIG_IDEA.lede}
-          </p>
-        </div>
-
-        <ul ref={pts} className="rv mt-16 grid grid-cols-1 border-t border-navy/15 sm:mt-20 sm:grid-cols-2 lg:grid-cols-5" aria-label={BIG_IDEA.benefitsAria}>
-          {BIG_IDEA.benefits.map((b, i) => (
-            <li
-              key={b.title}
-              className={`rv-i flex gap-4 border-b border-navy/15 py-7 sm:block sm:py-9 sm:pr-8 lg:border-b-0 lg:pr-6 ${i > 0 ? 'lg:border-l lg:pl-6' : ''}`}
-            >
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-butter text-navy" aria-hidden="true">
-                <Check size={17} strokeWidth={2.6} />
-              </span>
-              <div>
-                <h3 className="text-[clamp(19px,1.45vw,22px)] font-bold leading-[1.2] text-navy sm:mt-5">{b.title}</h3>
-                <p className="mt-2 text-[16.5px] leading-snug text-ink-2" style={{ maxWidth: '30ch' }}>{b.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-
         {/* The one interactive moment: the visitor puts their own name into a mockup */}
-        <div ref={tryRef} className="rv relative mt-20 overflow-hidden rounded-[28px] bg-navy text-cream sm:mt-28">
-          
+        <div ref={tryRef} className="rv relative overflow-hidden rounded-[28px] bg-navy text-cream">
           <div className="relative grid grid-cols-1 gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
             <div className="on-dark lg:col-span-4">
               <p className="eyebrow rv-i text-butter">{BIG_IDEA.tryKicker}</p>
-              <h3 className="rv-i mt-4 text-[clamp(28px,2.8vw,42px)] font-extrabold">{BIG_IDEA.tryTitle}</h3>
+              <h2 id="idea-title" className="rv-i mt-4 text-[clamp(30px,3vw,46px)] font-extrabold">{BIG_IDEA.tryTitle}</h2>
               <p className="rv-i mt-4 text-powder-2" style={{ maxWidth: '38ch' }}>{BIG_IDEA.tryHint}</p>
 
               <div className="rv-i mt-8">

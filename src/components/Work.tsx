@@ -15,7 +15,7 @@ function ConceptRow({ c, flip, onOpen }: { c: Concept; flip: boolean; onOpen: (i
   const { Desktop, Mobile, url } = MOCKS[c.id]
   const dark = c.id === 'nyxta'
   return (
-    <article ref={ref} className="rv group grid grid-cols-1 items-center gap-16 lg:grid-cols-12 lg:gap-16" aria-labelledby={`c-${c.id}`}>
+    <article ref={ref} className="rv group grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16" aria-labelledby={`c-${c.id}`}>
       <div className={`relative lg:col-span-8 ${flip ? 'lg:order-2 lg:col-start-5' : ''}`}>
         {/* The concept's own colour behind its mockup: one glance tells the three directions apart. */}
         <div
@@ -53,26 +53,11 @@ function ConceptRow({ c, flip, onOpen }: { c: Concept; flip: boolean; onOpen: (i
           <span className="h-px w-8 bg-navy/30" aria-hidden="true" />
           <span className="rounded-full bg-powder/45 px-3 py-1 text-[12.5px] font-bold uppercase tracking-[0.14em] text-navy">{WORK.chip}</span>
         </div>
-        <p className="eyebrow rv-i mt-6 text-ink-2">{c.category}</p>
-        <h3 id={`c-${c.id}`} className="rv-i mt-3 text-[clamp(30px,3vw,46px)] font-extrabold text-navy">
+        <h3 id={`c-${c.id}`} className="rv-i mt-5 text-[clamp(30px,3vw,46px)] font-extrabold text-navy">
           {c.label}
         </h3>
         <p className="rv-i mt-1 text-[15px] font-medium text-ink-2">{c.name} · {WORK.fictional}</p>
-        <div className="rv-i mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-navy">
-          <span className="font-semibold">{c.mood}</span>
-          <span className="flex items-center gap-1.5" aria-label={`Palette: ${c.palette.join(', ')}`}>
-            {c.palette.map((hex) => (
-              <span key={hex} className="inline-block h-[18px] w-[18px] rounded-full border border-navy/20" style={{ background: hex }} />
-            ))}
-          </span>
-          <span className="text-ink-2">{WORK.typeLabel} · {c.typeface}</span>
-        </div>
         <p className="rv-i mt-5 text-[17px] text-ink-2" style={{ maxWidth: '40ch' }}>{c.description}</p>
-        <ul className="rv-i mt-6 flex flex-wrap gap-2" aria-label={WORK.directionAria}>
-          {c.direction.map((d) => (
-            <li key={d} className="rounded-full border border-navy/20 px-3 py-1 text-[14.5px] text-navy">{d}</li>
-          ))}
-        </ul>
         <button type="button" onClick={() => onOpen(c.id)} className="btn btn-ghost btn-sm rv-i mt-8 text-navy">
           {WORK.viewButton} <ArrowUpRight size={17} className="arrow" aria-hidden="true" />
         </button>
@@ -150,25 +135,24 @@ export function Work() {
   const head = useReveal<HTMLDivElement>()
   const [open, setOpen] = useState<ConceptId | null>(null)
   return (
-    <section id="work" className="relative py-24 sm:py-32 lg:py-40" aria-labelledby="work-title">
+    <section id="work" className="relative py-20 sm:py-28 lg:py-32" aria-labelledby="work-title">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[max(24px,4.2vw)]">
         <div ref={head} className="rv max-w-[980px]">
           <p className="eyebrow rv-i text-ink-2">{WORK.kicker}</p>
           <h2 id="work-title" className="rv-i mt-5 text-[clamp(40px,5.4vw,84px)] font-extrabold text-navy">
             <Mixed text={WORK.title} light={WORK.titleLight} block />
           </h2>
-          <p className="rv-i mt-6 text-[18px] text-ink-2" style={{ maxWidth: '48ch' }}>{WORK.lede}</p>
-          <p className="rv-i mt-6 flex items-start gap-3 text-[15.5px] text-ink-2" style={{ maxWidth: '62ch' }}>
-            <span className="mt-[7px] inline-block h-2 w-2 shrink-0 rounded-full bg-butter" aria-hidden="true" />
+          <p className="rv-i mt-6 flex items-start gap-3 text-[17px] text-ink-2" style={{ maxWidth: '62ch' }}>
+            <span className="mt-[10px] inline-block h-2 w-2 shrink-0 rounded-full bg-butter" aria-hidden="true" />
             {WORK.note}
           </p>
         </div>
-        <div className="mt-24 space-y-32 sm:mt-28 sm:space-y-44">
+        <div className="mt-16 space-y-24 sm:mt-24 sm:space-y-40">
           {WORK.concepts.map((c, i) => (
             <ConceptRow key={c.id} c={c} flip={i % 2 === 1} onOpen={setOpen} />
           ))}
         </div>
-        <div className="mt-28 flex flex-col items-start gap-5 border-t border-navy/15 pt-10 sm:mt-36 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-20 flex flex-col items-start gap-5 border-t border-navy/15 pt-10 sm:mt-28 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-display text-[clamp(22px,2vw,30px)] font-bold tracking-[-0.02em] text-navy">{WORK.closing}</p>
           <Button />
         </div>

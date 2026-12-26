@@ -6,7 +6,7 @@ import { useReveal } from '../hooks/useReveal'
 export function Proof() {
   const ref = useReveal<HTMLDivElement>()
   return (
-    <section id="proof" className="relative pt-24 sm:pt-32 lg:pt-40" aria-labelledby="proof-title">
+    <section id="proof" className="relative pt-4 sm:pt-6" aria-labelledby="proof-title">
       <div ref={ref} className="rv mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-[max(24px,4.2vw)]">
         <h2 id="proof-title" className="rv-i text-[clamp(34px,3.7vw,58px)] font-extrabold text-navy lg:col-span-5">
           <Mixed text={PROOF.title} dots />

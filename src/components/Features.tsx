@@ -113,7 +113,7 @@ export function Features() {
     ))
 
   return (
-    <section id="features" className="relative overflow-hidden py-24 sm:py-32 lg:py-40" aria-labelledby="features-title">
+    <section id="features" className="relative overflow-hidden py-20 sm:py-28 lg:py-32" aria-labelledby="features-title">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[max(24px,4.2vw)]">
         <div ref={head} className="rv mx-auto max-w-[900px] text-center">
           <p className="eyebrow rv-i text-ink-2">{FEATURES.kicker}</p>

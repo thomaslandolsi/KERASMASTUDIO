@@ -290,7 +290,7 @@ function ScrubHero() {
   }, [box])
 
   return (
-    <section id="top" ref={section} className="relative" style={{ height: '400vh' }} aria-labelledby="hero-title">
+    <section id="top" ref={section} className="relative" style={{ height: '260vh' }} aria-labelledby="hero-title">
       <div ref={stage} className={`sticky top-0 h-screen overflow-hidden ${vstate === 'ready' ? 'video-ready' : ''}`}>
         {/* Official shapes, whisper level */}
         <div ref={shapes} aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -441,9 +441,9 @@ function StaticHero() {
         </div>
         <p className="sr-only">{HERO.mockSr}</p>
       </div>
-      <p className="relative mx-auto mt-16 max-w-[900px] px-6 text-[13px] font-semibold text-navy sm:mt-20 sm:px-10">
+      <p className="relative mx-auto mt-16 max-w-[900px] px-6 text-[13px] font-semibold text-navy sm:mt-20 sm:px-10"><span className="block max-w-[52%] sm:max-w-none">
         {HERO.mockCaption}
-      </p>
+      </span></p>
     </section>
   )
 }

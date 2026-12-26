@@ -7,6 +7,6 @@ const C: typeof en = LANG === 'el' ? el : en
 
 export const {
   CONTACT_EMAIL, INSTAGRAM_URL, INSTAGRAM_HANDLE, WHATSAPP_DISPLAY, whatsappUrl, CTA, CTA_SECONDARY, UI, NAV, HERO, PROOF, BIG_IDEA, OFFER,
-  WORK, DIFFERENT, FOUNDER, FEATURES, STATEMENT, FAQ, FORM, FOOTER,
+  WORK, ABOUT, FOUNDER, FEATURES, FAQ, FORM, FOOTER,
 } = C
 export type { ConceptId } from './content.en'
