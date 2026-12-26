@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { CTA, NAV, INSTAGRAM_HANDLE, INSTAGRAM_URL, CONTACT_EMAIL, UI } from '../content'
 import { LANG, otherLangHref } from '../i18n'
-import { Logo, Slogan } from './Logo'
+import { useCurrentSection } from '../hooks/useCurrentSection'
+import { Logo } from './Logo'
+import { SlidingPill } from './SlidingPill'
+
+const HREFS = NAV.map((n) => n.href)
 
 /** Greek labels are longer: the full menu bar waits until 1280px there. Full class names so Tailwind sees them. */
 const WIDE = LANG === 'el' ? { show: 'xl:flex', hide: 'xl:hidden' } : { show: 'lg:flex', hide: 'lg:hidden' }
@@ -31,6 +35,7 @@ function LangSwitch() {
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [current, goTo] = useCurrentSection(HREFS)
   const menuBtn = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
 
@@ -80,6 +85,11 @@ export function Nav() {
   }, [open])
 
   const close = () => setOpen(false)
+  const toggle = () => {
+    const b = menuBtn.current?.getBoundingClientRect()
+    if (b && panel.current && !open) panel.current.style.setProperty('--ox', `${b.left + b.width / 2 - panel.current.offsetLeft}px`)
+    setOpen(!open)
+  }
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
@@ -88,7 +98,7 @@ export function Nav() {
         // Near-solid cream once scrolled, so the logo never sits on a photo. No opacity fade
         // on the blurred layer: iOS Safari can drop the backdrop (and the colour) when both are animated.
         style={{
-          backgroundColor: scrolled ? 'rgb(246 243 235 / 0.94)' : 'rgb(246 243 235 / 0)',
+          backgroundColor: scrolled || open ? 'rgb(246 243 235 / 0.94)' : 'rgb(246 243 235 / 0)',
           backdropFilter: scrolled ? 'blur(14px)' : 'none',
           WebkitBackdropFilter: scrolled ? 'blur(14px)' : 'none',
           boxShadow: scrolled ? '0 1px 0 rgb(23 43 69 / 0.08)' : 'none',
@@ -99,10 +109,11 @@ export function Nav() {
         <a href="#top" className="tap focus-navy rounded-md" aria-label={UI.homeAria}>
           <Logo className="text-[27px] sm:text-[30px]" />
         </a>
-        <ul className={`hidden items-center gap-1 ${WIDE.show}`}>
-          {NAV.map((n) => (
-            <li key={n.href}>
-              <a href={n.href} className="focus-navy whitespace-nowrap rounded-full px-3.5 py-2 text-[15px] font-medium text-navy transition-colors hover:bg-navy/5 lg:px-2.5 xl:px-3.5">
+        <ul className={`relative hidden items-center gap-1 ${WIDE.show}`}>
+          <SlidingPill active={current} className="inset-y-0 bg-navy/8" />
+          {NAV.map((n, i) => (
+            <li key={n.href} data-tab className="relative flex">
+              <a href={n.href} onClick={() => goTo(i)} aria-current={current === i ? 'location' : undefined} className="focus-navy whitespace-nowrap rounded-full px-3.5 py-2 text-[15px] font-medium text-navy lg:px-2.5 xl:px-3.5">
                 {n.label}
               </a>
             </li>
@@ -120,43 +131,48 @@ export function Nav() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? UI.closeMenu : UI.openMenu}
-            onClick={() => setOpen((o) => !o)}
+            onClick={toggle}
           >
             {open ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile menu */}
+      {/* Mobile menu: grows out of its button. The veil behind closes it. */}
+      <div
+        className={`fixed inset-x-0 bottom-0 top-[var(--nav-h)] bg-navy/30 transition-opacity duration-300 ${WIDE.hide} ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+        onClick={close}
+        aria-hidden="true"
+      />
       <div
         id="mobile-menu"
         ref={panel}
-        className={`on-dark fixed inset-x-0 bottom-0 top-[var(--nav-h)] flex flex-col bg-navy px-6 pb-8 pt-6 text-cream transition-[opacity,transform] duration-500 ${WIDE.hide} ${open ? 'opacity-100' : 'pointer-events-none -translate-y-3 opacity-0'}`}
-        style={{ transitionTimingFunction: 'var(--ease-out-soft)' }}
+        className={`grow-menu on-dark fixed left-3 right-3 top-[calc(var(--nav-h)+8px)] max-h-[calc(100dvh-var(--nav-h)-20px)] overflow-y-auto overscroll-contain rounded-[28px] bg-navy px-6 pb-6 pt-3 text-cream shadow-[0_30px_70px_-20px_rgb(10_18_30/0.6)] sm:left-auto sm:right-6 sm:w-[400px] ${WIDE.hide} ${open ? 'is-open' : ''}`}
         inert={!open}
+        role="group"
         aria-label={UI.menuAria}
       >
         <ul className="flex flex-col">
           {NAV.map((n, i) => (
-            <li key={n.href} className="border-b border-cream/10">
+            <li key={n.href} className="grow-row border-b border-cream/10" style={{ '--i': i } as React.CSSProperties}>
               <a
                 href={n.href}
-                onClick={close}
-                className="flex items-baseline justify-between py-4 font-display text-[30px] font-extrabold tracking-[-0.03em]"
+                onClick={() => { goTo(i); close() }}
+                className="flex items-center py-3.5 font-display text-[26px] font-extrabold tracking-[-0.03em]"
               >
                 {n.label}
-                <span className="text-[13px] font-medium tracking-normal text-powder">0{i + 1}</span>
               </a>
             </li>
           ))}
         </ul>
-        <a href="#request" onClick={close} className="btn btn-primary mt-8 w-full">
-          {CTA} <span className="arrow" aria-hidden="true">↗</span>
-        </a>
-        <div className="mt-auto pt-8 text-[15px] text-powder">
-          <Slogan className="font-display text-[22px] font-extrabold text-cream" />
-          <a href={`mailto:${CONTACT_EMAIL}`} className="mt-3 block hover:text-cream">{CONTACT_EMAIL}</a>
-          {INSTAGRAM_URL && <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="block hover:text-cream">{INSTAGRAM_HANDLE}</a>}
+        <div className="grow-row mt-6" style={{ '--i': NAV.length } as React.CSSProperties}>
+          <a href="#request" onClick={close} className="btn btn-primary w-full">
+            {CTA} <span className="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div className="grow-row mt-5 flex flex-col text-[15px] text-powder" style={{ '--i': NAV.length + 1 } as React.CSSProperties}>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="py-1.5 hover:text-cream">{CONTACT_EMAIL}</a>
+          {INSTAGRAM_URL && <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="py-1.5 hover:text-cream">{INSTAGRAM_HANDLE}</a>}
         </div>
       </div>
     </header>

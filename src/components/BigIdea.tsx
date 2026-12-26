@@ -1,7 +1,9 @@
 import { useId, useState } from 'react'
 import { Check } from 'lucide-react'
 import { BIG_IDEA, type ConceptId } from '../content'
+import { Button } from './Button'
 import { Mixed } from './Mixed'
+import { SlidingPill } from './SlidingPill'
 import { useReveal } from '../hooks/useReveal'
 import { BrowserFrame, PhoneFrame } from './Frames'
 import { MOCKS } from './mock/Mocks'
@@ -82,11 +84,12 @@ export function BigIdea() {
               </div>
               <fieldset className="rv-i mt-6">
                 <legend className="text-[14px] font-semibold text-cream">{BIG_IDEA.tryTypeLabel}</legend>
-                <div className="mt-2 flex flex-wrap gap-2">
+                <div className="relative mt-2 flex rounded-full border-[1.5px] border-cream/40 p-1 sm:inline-flex">
+                  <SlidingPill active={TYPES.findIndex((t) => t.id === type)} className="inset-y-1 bg-butter" />
                   {TYPES.map((t) => (
-                    <label key={t.id} className="relative">
+                    <label key={t.id} data-tab className="relative flex-auto">
                       <input type="radio" name={`${id}-type`} value={t.id} checked={type === t.id} onChange={() => setType(t.id)} className="peer absolute opacity-0" />
-                      <span className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border-[1.5px] border-cream/40 px-5 font-semibold text-cream transition-colors duration-300 hover:border-cream peer-checked:border-butter peer-checked:bg-butter peer-checked:text-navy peer-focus-visible:ring-4 peer-focus-visible:ring-butter/50">
+                      <span className="flex min-h-[44px] cursor-pointer items-center justify-center rounded-full px-3 font-semibold text-cream transition-colors duration-[250ms] peer-checked:text-navy sm:px-5 peer-focus-visible:ring-4 peer-focus-visible:ring-butter/50">
                         {t.label}
                       </span>
                     </label>
@@ -94,13 +97,9 @@ export function BigIdea() {
                 </div>
               </fieldset>
               <div className="rv-i mt-8">
-                <a
-                  href="#request"
-                  className="btn btn-primary"
-                  onClick={() => prefillRequest({ business: name.trim() || undefined, type: current.form })}
-                >
+                <Button onClick={() => prefillRequest({ business: name.trim() || undefined, type: current.form })}>
                   {BIG_IDEA.tryCta} <span className="arrow" aria-hidden="true">↗</span>
-                </a>
+                </Button>
               </div>
             </div>
 

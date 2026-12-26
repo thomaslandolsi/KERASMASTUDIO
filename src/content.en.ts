@@ -27,8 +27,8 @@ export const UI = {
 
 export const NAV = [
   { label: 'Home', href: '#top' },
-  { label: 'Our work', href: '#work' },
   { label: 'How it works', href: '#how' },
+  { label: 'Our work', href: '#work' },
   { label: 'About', href: '#about' },
   { label: 'FAQ', href: '#faq' },
 ]

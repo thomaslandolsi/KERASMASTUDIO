@@ -17,6 +17,7 @@
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.26, 0.64, 1);
 }
 
 :root {
@@ -112,7 +113,7 @@ p { text-wrap: pretty; }
   min-height: 52px; padding: 0 26px; border-radius: 999px;
   font-family: var(--font-sans); font-weight: 700; font-size: 16px; letter-spacing: -0.005em;
   color: var(--btn-fg); background: var(--btn-bg); white-space: nowrap;
-  transition: transform 0.35s var(--ease-out-soft), background-color 0.3s var(--ease-out-soft), box-shadow 0.35s var(--ease-out-soft), color 0.3s;
+  transition: transform 0.35s var(--ease-out-soft), background-color 0.3s var(--ease-out-soft), box-shadow 0.35s var(--ease-out-soft), color 0.3s, translate 0.5s var(--ease-out-soft);
   box-shadow: 0 1px 0 rgb(23 43 69 / 0.08), 0 10px 24px -14px rgb(23 43 69 / 0.6);
   isolation: isolate; overflow: hidden;
 }
@@ -121,6 +122,10 @@ p { text-wrap: pretty; }
   background: var(--color-navy); transform: translateY(102%);
   transition: transform 0.45s var(--ease-out-soft);
 }
+.btn-label { display: inline-flex; align-items: center; gap: inherit; transition: translate 0.5s var(--ease-out-soft); }
+/* Follows the mouse closely while it is near, drifts back slowly once it leaves (useMagnetic). */
+.btn.near { transition-duration: 0.35s, 0.3s, 0.35s, 0.3s, 0.12s; }
+.btn.near .btn-label { transition-duration: 0.12s; }
 .btn .arrow { display: inline-block; transition: transform 0.35s var(--ease-out-soft); }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgb(23 43 69 / 0.08), 0 18px 32px -16px rgb(23 43 69 / 0.7); }
 .btn:hover .arrow { transform: translate(2px, -2px); }
@@ -145,6 +150,22 @@ p { text-wrap: pretty; }
 }
 .text-link:hover { background-size: 100% 1.5px; }
 
+}
+
+/* Mobile menu: grows out of its button with a slight bounce, then the rows arrive one by one.
+   --ox is the centre of the button, measured when the menu opens. */
+@layer components {
+.grow-menu {
+  transform-origin: var(--ox, calc(100% - 22px)) -30px;
+  transform: scale(0.08); opacity: 0; visibility: hidden; pointer-events: none;
+  transition: transform 0.2s var(--ease-out-soft), opacity 0.12s, visibility 0s 0.2s;
+}
+.grow-menu.is-open {
+  transform: none; opacity: 1; visibility: visible; pointer-events: auto;
+  transition: transform 0.45s var(--ease-spring), opacity 0.15s, visibility 0s;
+}
+.grow-row { opacity: 0; transform: translateY(-6px); transition: opacity 0.2s, transform 0.2s var(--ease-out-soft); }
+.is-open .grow-row { opacity: 1; transform: none; transition-delay: calc(0.06s + var(--i, 0) * 0.04s); }
 }
 
 /* ───────────────────────── Reveal choreography ───────────────────────── */

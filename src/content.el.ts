@@ -29,8 +29,8 @@ export const UI = {
 
 export const NAV = [
   { label: 'Αρχική', href: '#top' },
-  { label: 'Προτάσεις', href: '#work' },
   { label: 'Πώς λειτουργεί', href: '#how' },
+  { label: 'Προτάσεις', href: '#work' },
   { label: 'Σχετικά', href: '#about' },
   { label: 'Ερωτήσεις', href: '#faq' },
 ]
