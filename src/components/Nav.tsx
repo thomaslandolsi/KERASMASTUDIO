@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { CTA, NAV, INSTAGRAM_HANDLE, INSTAGRAM_URL, CONTACT_EMAIL, UI } from '../content'
 import { LANG, otherLangHref } from '../i18n'
+import { FROM } from '../source'
 import { useCurrentSection } from '../hooks/useCurrentSection'
 import { Logo } from './Logo'
 import { SlidingPill } from './SlidingPill'
@@ -15,7 +16,7 @@ const WIDE = LANG === 'el' ? { show: 'xl:flex', hide: 'xl:hidden' } : { show: 'l
 function LangSwitch() {
   const go = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
-    window.location.href = otherLangHref(window.location.hash)
+    window.location.href = otherLangHref(`${FROM ? `?from=${FROM}` : ''}${window.location.hash}`)
   }
   const cur = LANG === 'el' ? 'ΕΛ' : 'EN'
   const items = LANG === 'el' ? [UI.otherLang.short, cur] : [cur, UI.otherLang.short]

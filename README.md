@@ -43,6 +43,8 @@ S'il manque, le formulaire indique clairement que les demandes en ligne ne sont 
 - En local : copier `.env.example` en `.env` et remplir `VITE_FORMSPREE_ID`
 - Pour GitHub Pages : l'identifiant est intégré au build, donc remplir `.env` avant `npm run build`, puis republier `gh-pages`
 
+Provenance : un lien `https://kerasma.studio/?from=ad` ajoute « source: Meta ad » à l'email de la demande. `?from=ad-restaurants` donne « Meta ad (restaurants) », `?from=instagram` donne « instagram ». Voir `src/source.ts`.
+
 ## À compléter plus tard
 
 - Domaine (kerasma.studio, en place) : pour en changer, modifier `public/CNAME` et l'adresse dans `index.html` et `el/index.html` (repère `SITE URL`), `public/sitemap.xml` et `public/robots.txt`

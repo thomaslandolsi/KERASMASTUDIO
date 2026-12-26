@@ -43,7 +43,7 @@ const en: Policy = {
       body: [
         {
           ul: [
-            'Mockup requests on this website: the name and city of your business, your email address or WhatsApp number, the type of business if you chose one in our “Try it” preview, your website or Instagram and what makes your place special if you add them, and the language of the page you used.',
+            'Mockup requests on this website: the name and city of your business, your email address or WhatsApp number, the type of business if you chose one in our “Try it” preview, your website or Instagram and what makes your place special if you add them, the language of the page you used, and which of our ads or links brought you here, if you came through one.',
             'Forms on Facebook or Instagram: the answers you give in our form there, which Meta passes on to us.',
             'Emails and WhatsApp messages: the information you choose to send us.',
             'Technical data: when a page loads, the website host receives your IP address and browser details. The form service receives them too when you send a request.',
@@ -130,7 +130,7 @@ const el: Policy = {
       body: [
         {
           ul: [
-            'Αιτήματα μακέτας σε αυτή την ιστοσελίδα: το όνομα και την πόλη της επιχείρησής σας, το email ή τον αριθμό WhatsApp σας, το είδος της επιχείρησης αν το επιλέξατε στη δοκιμή της αρχικής σελίδας, την ιστοσελίδα ή το Instagram σας και τι κάνει τον χώρο σας ξεχωριστό αν τα προσθέσετε, καθώς και τη γλώσσα της σελίδας που χρησιμοποιήσατε.',
+            'Αιτήματα μακέτας σε αυτή την ιστοσελίδα: το όνομα και την πόλη της επιχείρησής σας, το email ή τον αριθμό WhatsApp σας, το είδος της επιχείρησης αν το επιλέξατε στη δοκιμή της αρχικής σελίδας, την ιστοσελίδα ή το Instagram σας και τι κάνει τον χώρο σας ξεχωριστό αν τα προσθέσετε, τη γλώσσα της σελίδας που χρησιμοποιήσατε, καθώς και ποια διαφήμιση ή ποιος σύνδεσμός μας σας έφερε εδώ, αν ήρθατε από εκεί.',
             'Φόρμες στο Facebook ή στο Instagram: τις απαντήσεις που δίνετε στη φόρμα μας εκεί, τις οποίες μας διαβιβάζει η Meta.',
             'Email και μηνύματα WhatsApp: τις πληροφορίες που επιλέγετε να μας στείλετε.',
             'Τεχνικά δεδομένα: όταν φορτώνει μια σελίδα, ο πάροχος φιλοξενίας λαμβάνει τη διεύθυνση IP σας και στοιχεία του προγράμματος περιήγησης. Τα λαμβάνει και η υπηρεσία της φόρμας όταν στέλνετε αίτημα.',

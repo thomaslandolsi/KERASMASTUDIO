@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { AlertCircle, ArrowUpRight, Check, CheckCircle2, Loader2, Lock, Mail } from 'lucide-react'
 import { CONTACT_EMAIL, FORM, whatsappUrl } from '../content'
 import { LANG, ROOT } from '../i18n'
+import { SOURCE } from '../source'
 import { useReveal } from '../hooks/useReveal'
 import { Mixed } from './Mixed'
 
@@ -217,6 +218,7 @@ export function RequestForm() {
         location: f.location.trim(),
         [contactField(contact)]: contact,
         business_type: type,
+        source: SOURCE,
         language: LANG === 'el' ? 'Greek (EL)' : 'English (EN)',
         _subject: `Free mockup request${LANG === 'el' ? ' [EL]' : ''}: ${business}`,
       })
