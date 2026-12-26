@@ -11,7 +11,10 @@
     <link rel="alternate" hreflang="en" href="https://kerasma.studio/" />
     <link rel="alternate" hreflang="el" href="https://kerasma.studio/el/" />
     <link rel="alternate" hreflang="x-default" href="https://kerasma.studio/" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <!-- Google Search needs a PNG or ICO icon; browsers prefer the SVG. Keep these addresses stable. -->
+    <link rel="icon" href="./favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="./favicon-192.png" sizes="192x192" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" sizes="any" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="preload" as="image" href="./assets/hero-poster.jpg" fetchpriority="high" media="(min-width: 900px)" />
 
@@ -31,6 +34,9 @@
     <meta name="twitter:description" content="See your future website before you commit. A free, personalized homepage mockup for your café, restaurant or bar." />
     <meta name="twitter:image" content="https://kerasma.studio/assets/og-image.jpg" />
 
+    <script type="application/ld+json">
+      { "@context": "https://schema.org", "@type": "WebSite", "name": "Kerasma Studio", "alternateName": ["Kerasma", "kerasma.studio"], "url": "https://kerasma.studio/" }
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
