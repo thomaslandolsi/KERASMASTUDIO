@@ -148,7 +148,7 @@ export function Nav() {
         id="mobile-menu"
         ref={panel}
         tabIndex={-1}
-        style={{ outline: 'none' }}
+        style={{ outline: 'none', borderRadius: 28 }}
         className={`grow-menu on-dark fixed left-3 right-3 top-[calc(var(--nav-h)+8px)] max-h-[calc(100dvh-var(--nav-h)-20px)] overflow-y-auto overscroll-contain rounded-[28px] bg-navy px-6 pb-6 pt-3 text-cream shadow-[0_30px_70px_-20px_rgb(10_18_30/0.6)] sm:left-auto sm:right-6 sm:w-[400px] ${WIDE.hide} ${open ? 'is-open' : ''}`}
         inert={!open}
         role="group"
