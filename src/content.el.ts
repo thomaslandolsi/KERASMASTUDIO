@@ -54,6 +54,20 @@ export const HERO = {
   },
 }
 
+export const PROOF = {
+  title: 'Οι πελάτες κοιτάζουν πριν κλείσουν τραπέζι.',
+  stats: [
+    { value: '83%', text: 'κοιτάζουν την ιστοσελίδα ενός εστιατορίου πριν πάνε, τουλάχιστον μερικές φορές.', src: 1 },
+    { value: '68%', text: 'όσων την κοιτάζουν έχουν αποθαρρυνθεί από ένα εστιατόριο εξαιτίας της ιστοσελίδας του.', src: 2 },
+    { value: '30%', text: 'έχουν αποθαρρυνθεί από ένα μενού που διαβαζόταν δύσκολα.', src: 2 },
+  ],
+  sourceLabel: 'Έρευνες σε πελάτες εστιατορίων στις ΗΠΑ:',
+  sources: [
+    { n: 1, label: 'Toast, 2023', url: 'https://pos.toasttab.com/blog/on-the-line/restaurant-reviews-and-ratings-data' },
+    { n: 2, label: 'MGH, 2019', url: 'https://www.prnewswire.com/news-releases/survey-nearly-70-of-us-diners-say-a-restaurants-website-has-discouraged-them-from-visiting-300909229.html' },
+  ],
+}
+
 export const BIG_IDEA = {
   kicker: 'Η βασική ιδέα',
   benefitsAria: 'Τι κερδίζετε βλέποντάς την πρώτα',

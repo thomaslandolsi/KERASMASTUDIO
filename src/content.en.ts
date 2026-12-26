@@ -52,6 +52,20 @@ export const HERO = {
   },
 }
 
+export const PROOF = {
+  title: 'Guests look before they book.',
+  stats: [
+    { value: '83%', text: "check a restaurant's website before going, at least sometimes.", src: 1 },
+    { value: '68%', text: 'of those who look have been put off a restaurant by its website.', src: 2 },
+    { value: '30%', text: 'have been put off by a menu that was hard to read.', src: 2 },
+  ],
+  sourceLabel: 'US diner surveys:',
+  sources: [
+    { n: 1, label: 'Toast, 2023', url: 'https://pos.toasttab.com/blog/on-the-line/restaurant-reviews-and-ratings-data' },
+    { n: 2, label: 'MGH, 2019', url: 'https://www.prnewswire.com/news-releases/survey-nearly-70-of-us-diners-say-a-restaurants-website-has-discouraged-them-from-visiting-300909229.html' },
+  ],
+}
+
 export const BIG_IDEA = {
   kicker: 'The big idea',
   benefitsAria: 'What seeing it first gives you',
