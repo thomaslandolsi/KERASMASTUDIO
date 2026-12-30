@@ -31,7 +31,7 @@ Le domaine kerasma.studio est relié par le fichier `public/CNAME`, copié dans 
 ## Confidentialité, WhatsApp, délai
 
 - Page de confidentialité : `privacy.html` et `el/privacy.html`, textes dans `src/privacy.content.ts`. Lien sous le bouton du formulaire et dans le pied de page
-- WhatsApp : `WHATSAPP_NUMBER` dans `src/content.en.ts`, lien sous le formulaire et dans le pied de page
+- WhatsApp : `WHATSAPP_NUMBER` et `WHATSAPP_DISPLAY` dans `src/content.en.ts`, lien sous le formulaire et dans le pied de page. Vides pour l'instant (liens masqués) en attendant un numéro chypriote ; penser aussi à remettre `"telephone"` dans le JSON-LD de `index.html` et `el/index.html`
 - Délai annoncé : maquette sous 48 heures, partout (EN et EL)
 
 ## Formulaire (Formspree)

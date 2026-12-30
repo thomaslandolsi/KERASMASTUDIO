@@ -5,9 +5,10 @@ export const CONTACT_EMAIL = 'kerasma.studio@gmail.com'
 // Leave empty until the account exists: every Instagram link stays hidden while it is ''.
 export const INSTAGRAM_URL: string = 'https://www.instagram.com/kerasmastudio.cy'
 export const INSTAGRAM_HANDLE = '@kerasmastudio.cy'
-// WhatsApp: Thomas's number, international format without + or spaces.
-export const WHATSAPP_NUMBER = '33642249526'
-export const WHATSAPP_DISPLAY = '+33 6 42 24 95 26'
+// WhatsApp: Thomas's number, international format without + or spaces (e.g. '357XXXXXXXX').
+// Leave both empty to hide every WhatsApp link (footer and under the form).
+export const WHATSAPP_NUMBER: string = ''
+export const WHATSAPP_DISPLAY: string = ''
 export const whatsappUrl = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 
 export const CTA: string = 'Get your free mockup'
